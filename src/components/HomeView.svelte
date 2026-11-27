@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import type { Coffee } from '../lib/types';
-  import { coffees, splitOrigins } from '../lib/coffees';
+  import { coffees, splitOrigins, titleCase } from '../lib/coffees';
   import CoffeeCard from './CoffeeCard.svelte';
   import StarRating from './StarRating.svelte';
   export let dev = false;
@@ -17,23 +17,57 @@
   ).slice(0, 6);
   $: roasteries = new Set(coffees.map((coffee) => coffee.roastery?.trim()).filter(Boolean)).size;
   $: origins = new Set(coffees.flatMap((coffee) => splitOrigins(coffee.origin).map((origin) => origin.toLowerCase()))).size;
+  $: topRoastery = bestRoastery(rated);
   $: topOrigin = mostFrequent(coffees.flatMap((coffee) => splitOrigins(coffee.origin)));
-  $: topRoastery = mostFrequent(coffees.map((coffee) => coffee.roastery).filter((value): value is string => Boolean(value)));
+  $: topProcess = mostFrequent(coffees.map((coffee) => coffee.process)
+    .filter((value): value is string => value !== null));
 
-  function mostFrequent(values: string[]): string {
+  function mostFrequent(values: string[]): { name: string; count: number } | null {
     const counts = new Map<string, number>();
     values.forEach((value) => counts.set(value, (counts.get(value) ?? 0) + 1));
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? '—';
+    const [name, count] = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? [];
+    return name ? { name, count } : null;
+  }
+
+  function bestRoastery(items: Coffee[]) {
+    const groups = new Map<string, Coffee[]>();
+    items.forEach((coffee) => {
+      if (!coffee.roastery) return;
+      groups.set(coffee.roastery, [...(groups.get(coffee.roastery) ?? []), coffee]);
+    });
+    const ranked = [...groups.entries()].map(([name, group]) => {
+      const good = group.filter((coffee) => coffee.rating! >= 4);
+      return {
+        name,
+        goodCount: good.length,
+        average: group.reduce((sum, coffee) => sum + coffee.rating!, 0) / group.length
+      };
+    }).sort((a, b) => b.goodCount - a.goodCount || b.average - a.average || a.name.localeCompare(b.name));
+    return ranked[0]?.goodCount ? ranked[0] : null;
+  }
+
+  function archiveHref(filters: Record<string, string> = {}) {
+    const params = new URLSearchParams({ view: 'archive', ...filters });
+    return `?${params.toString()}`;
   }
 </script>
 
 <main class="page home">
   <section class="stats" aria-label="Statistiche archivio">
-    <div><strong>{coffees.length}</strong><span>caffè assaggiati</span></div>
-    <div><strong>{roasteries}</strong><span>torrefattori</span></div>
-    <div><strong>{origins}</strong><span>origini distinte</span></div>
-    <div><strong class="stat-text">{topOrigin}</strong><span>origine più bevuta</span></div>
-    <div><strong class="stat-text">{topRoastery}</strong><span>torrefattore più frequente</span></div>
+    <a class="stat-link" href={archiveHref()}><strong>{coffees.length}</strong><span>caffè in archivio</span></a>
+    <a class="stat-link" href={archiveHref({ sort: 'roastery' })}><strong>{roasteries}</strong><span>roastery</span></a>
+    <a class="stat-link" href={archiveHref({ sort: 'name' })}><strong>{origins}</strong><span>origini</span></a>
+    <a class="stat-link" href={archiveHref({ brewMethod: 'filter,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'filter' || coffee.brewMethod === 'omni').length}</strong><span>caffè filtro</span></a>
+    <a class="stat-link" href={archiveHref({ brewMethod: 'espresso,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'espresso' || coffee.brewMethod === 'omni').length}</strong><span>caffè espresso</span></a>
+    <a class="stat-link" href={archiveHref(topRoastery ? { roastery: topRoastery.name } : {})} title="Più caffè con voto almeno 4; a parità, media più alta.">
+      <strong class="stat-text">{topRoastery?.name ?? '—'}</strong><span>roastery top</span>
+    </a>
+    <a class="stat-link" href={archiveHref(topOrigin ? { origin: topOrigin.name } : {})}>
+      <strong class="stat-text">{topOrigin?.name ?? '—'}</strong><span>origine top</span>
+    </a>
+    <a class="stat-link" href={archiveHref(topProcess ? { process: topProcess.name } : {})}>
+      <strong class="stat-text">{topProcess?.name ? titleCase(topProcess.name) : '—'}</strong><span>processo top</span>
+    </a>
   </section>
 
   <section class="section ranking">

@@ -19,7 +19,7 @@
 <header class="site-header">
   <a class="brand" href="#home" aria-label="whatsinmygrinder home" on:click|preventDefault={() => dispatch('navigate', 'home')}>
     <span class="brand-mark" aria-hidden="true">w.</span>
-    <span><strong>whatsinmygrinder</strong><small>PERSONAL COFFEE JOURNAL</small></span>
+    <span><strong>whatsinmygrinder</strong></span>
   </a>
   <div class="header-actions">
     <nav aria-label="Navigazione principale">

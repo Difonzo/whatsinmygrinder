@@ -51,7 +51,6 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; color: var(--on-accent); background: var(--accent); font: 700 1.1rem Georgia, serif; }
 .brand strong { display: block; font-size: .95rem; letter-spacing: -.03em; }
-.brand small { display: block; margin-top: .1rem; color: var(--text-dim); font: .55rem 'DM Mono', monospace; letter-spacing: .13em; }
 .header-actions, .site-header nav { display: flex; align-items: center; }
 .header-actions { gap: 1.1rem; }
 .site-header nav { gap: .3rem; }
@@ -66,9 +65,11 @@ a { color: inherit; }
 .eyebrow { margin: 0; color: var(--accent-hot); font: 500 .66rem 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
 .page-title h1 { margin: .8rem 0 .65rem; font: 500 clamp(2.8rem, 7vw, 5.6rem)/.99 Georgia, 'Times New Roman', serif; letter-spacing: -.045em; }
 .page-title > p:last-child { max-width: 500px; margin: 1rem 0 0; color: var(--text-dim); font-size: .98rem; }
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 0 2.8rem; border: 1px solid var(--line); background: var(--surface-raised); }
-.stats > div { min-width: 0; padding: 1.1rem 1.2rem; border-right: 1px solid var(--line); }
-.stats > div:last-child { border: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 2.8rem; border: 1px solid var(--line); background: var(--surface-raised); }
+.stats > .stat-link { display: block; min-width: 0; padding: 1.1rem 1.2rem; color: var(--text); border-right: 1px solid var(--line); text-decoration: none; transition: background .15s; }
+.stats > .stat-link:hover { background: var(--surface-sunken); }
+.stats > .stat-link:nth-child(4n) { border-right: 0; }
+.stats > .stat-link:nth-child(n+5) { border-top: 1px solid var(--line); }
 .stats strong { display: block; overflow: hidden; color: var(--accent); font: 500 1.8rem/1.2 Georgia, serif; text-overflow: ellipsis; white-space: nowrap; }
 .stats strong.stat-text { color: var(--text); font-size: 1.08rem; padding: .4rem 0 .15rem; }
 .stats span { color: var(--text-dim); font-size: .7rem; }
@@ -161,8 +162,10 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(3, 1fr); }
-  .stats > div:nth-child(3) { border-right: 0; }
-  .stats > div:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .stats > .stat-link { border-top: 0; border-right: 1px solid var(--line); }
+  .stats > .stat-link:nth-child(4n) { border-right: 1px solid var(--line); }
+  .stats > .stat-link:nth-child(3n) { border-right: 0; }
+  .stats > .stat-link:nth-child(n+4) { border-top: 1px solid var(--line); }
   .coffee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filters .search-field { grid-column: span 3; }
@@ -176,7 +179,6 @@ a { color: inherit; }
   .site-header { min-height: 66px; flex-wrap: wrap; padding: .55rem 0; }
   .brand-mark { width: 32px; height: 32px; }
   .brand strong { font-size: .85rem; }
-  .brand small { font-size: .48rem; }
   .header-actions { gap: .4rem; }
   .site-header nav { gap: 0; }
   .site-header nav button { padding: .5rem .45rem; font-size: .72rem; }
@@ -184,11 +186,9 @@ a { color: inherit; }
   .theme-toggle { width: 30px; height: 30px; }
   .page { padding-top: 1.8rem; }
   .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 2.3rem; }
-  .stats > div { padding: .85rem; }
-  .stats > div:nth-child(2n) { border-right: 0; }
-  .stats > div:nth-child(3) { border-right: 1px solid var(--line); }
-  .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .stats > div:last-child { grid-column: span 2; border-right: 0; }
+  .stats > .stat-link { padding: .85rem; }
+  .stats > .stat-link:nth-child(2n) { border-right: 0; }
+  .stats > .stat-link:nth-child(n+3) { border-top: 1px solid var(--line); }
   .section { margin-top: 2.8rem; }
   .section-heading { align-items: start; flex-direction: column; }
   .section-heading h2 { font-size: 1.8rem; }

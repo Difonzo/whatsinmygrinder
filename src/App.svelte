@@ -8,7 +8,8 @@
   import type { Coffee } from './lib/types';
 
   const dev = import.meta.env.DEV;
-  let activeView: 'home' | 'archive' | 'editor' = 'home';
+  const initialView = new URLSearchParams(location.search).get('view');
+  let activeView: 'home' | 'archive' | 'editor' = initialView === 'archive' ? 'archive' : 'home';
   let selectedCoffee: Coffee | null = null;
   let modalOpenedByApp = false;
   let editorSlug: string | null = null;
@@ -17,6 +18,9 @@
     const match = location.hash.match(/^#coffee\/([a-z0-9-]+)$/);
     selectedCoffee = match ? coffees.find((coffee) => coffee.slug === match[1]) ?? null : null;
     if (!selectedCoffee) modalOpenedByApp = false;
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'archive') activeView = 'archive';
+    else if (activeView !== 'editor') activeView = 'home';
   }
   function openCoffee(coffee: Coffee) {
     modalOpenedByApp = true;
@@ -33,7 +37,15 @@
     }
   }
   function navigate(view: string) {
-    if (view === 'home' || view === 'archive' || (view === 'editor' && dev)) activeView = view;
+    if (view === 'home') {
+      activeView = 'home';
+      history.pushState({}, '', location.pathname);
+    } else if (view === 'archive') {
+      activeView = 'archive';
+      history.pushState({}, '', `${location.pathname}?view=archive`);
+    } else if (view === 'editor' && dev) {
+      activeView = 'editor';
+    }
   }
   function editCoffee(coffee: Coffee) {
     editorSlug = coffee.slug;
