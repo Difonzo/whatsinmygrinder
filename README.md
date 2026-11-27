@@ -45,7 +45,7 @@ Il prezzo è conservato nei dati e modificabile nell’Editor, ma non viene most
 npm run build
 ```
 
-Gli asset statici pronti per la distribuzione vengono generati in `dist/`. La pubblicazione su GitHub Pages non è configurata al momento.
+Gli asset statici pronti per la distribuzione vengono generati in `dist/`. Il repository include un workflow GitHub Actions per pubblicare `dist/` su GitHub Pages a ogni push su `main`. Per abilitarlo, seleziona **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
 
 ## Stack
 
