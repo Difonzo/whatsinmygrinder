@@ -1,0 +1,23 @@
+{
+  "name": "Atunkaa Decaf",
+  "roastery": "Father's Coffee Roastery",
+  "origin": "Colombia",
+  "region": "Caldas",
+  "variety": "Castillo, Colombia",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Demerara sugar",
+    "White tea",
+    "Pomerančový koláč"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": true,
+  "firstTasted": "2026-03-02",
+  "price": 17.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/fathers-atunkaa-decaf/18916",
+  "brews": []
+}

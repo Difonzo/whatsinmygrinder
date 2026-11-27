@@ -1,0 +1,23 @@
+{
+  "name": "Kageyo",
+  "roastery": "Mia Coffee Roastery",
+  "origin": "Rwanda",
+  "region": "Kageyo",
+  "variety": "Mix odrůd",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Lime",
+    "Flowers",
+    "Forest fruit"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-07-30",
+  "price": 11.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/mia-kageyo/17406",
+  "brews": []
+}

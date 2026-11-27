@@ -1,0 +1,23 @@
+{
+  "name": "El Romerillo Geisha",
+  "roastery": "Prodigal Coffee",
+  "origin": "Peru",
+  "region": "San Ignacio",
+  "variety": "Geisha",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Honey",
+    "Cherries",
+    "Květy"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-03-02",
+  "price": 34.9,
+  "weightG": 150,
+  "link": "https://www.kofio.co/coffee/prodigal-el-romerillo-geisha/19839",
+  "brews": []
+}

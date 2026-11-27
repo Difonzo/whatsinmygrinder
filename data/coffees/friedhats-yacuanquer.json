@@ -1,0 +1,23 @@
+{
+  "name": "Yacuanquer Pickers Project",
+  "roastery": "Friedhats Coffee",
+  "origin": "Colombia",
+  "region": "Nariňo",
+  "variety": "Castillo, Colombia",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Vanilla",
+    "Nectarines",
+    "Lemon peel"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-03-02",
+  "price": 19.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/friedhats-yacuanquer/19772",
+  "brews": []
+}

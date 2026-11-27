@@ -1,0 +1,22 @@
+{
+  "name": "Crazy Decaf",
+  "roastery": "Nomad Coffee",
+  "origin": "Colombia",
+  "region": "Cauca",
+  "variety": "Red Bourbon",
+  "process": "experimental",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Brown sugar",
+    "Passion fruit"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": true,
+  "firstTasted": "2025-03-25",
+  "price": 22.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/nomad-crazy-decaf/14692",
+  "brews": []
+}

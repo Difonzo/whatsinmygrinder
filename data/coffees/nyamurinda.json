@@ -1,0 +1,24 @@
+{
+  "name": "Nyamurinda",
+  "roastery": "Caffèlab",
+  "origin": "Rwanda",
+  "region": "Nyamagabe",
+  "variety": "Red Bourbon",
+  "process": null,
+  "roast": "medium",
+  "brewMethod": "espresso",
+  "packageNotes": [
+    "Cacao",
+    "Frutti rossi",
+    "Mandorla",
+    "Vaniglia"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": null,
+  "price": 13,
+  "weightG": 250,
+  "link": "https://www.coffees.gr/caffe-lab-rwanda-nyamurinda-250g/",
+  "brews": []
+}

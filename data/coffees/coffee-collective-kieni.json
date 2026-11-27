@@ -1,0 +1,23 @@
+{
+  "name": "Kieni",
+  "roastery": "Coffee Collective",
+  "origin": "Kenya",
+  "region": "Nyeri",
+  "variety": "Batian, SL28, SL34, Ruiru 11",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Black currant",
+    "Blackberry",
+    "Rhubarb"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-04-21",
+  "price": 17.5,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/coffee-collective-kieni/15462",
+  "brews": []
+}

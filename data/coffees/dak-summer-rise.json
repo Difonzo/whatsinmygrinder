@@ -1,0 +1,23 @@
+{
+  "name": "Summer Rise",
+  "roastery": "DAK Coffee Roasters",
+  "origin": "Ethiopia",
+  "region": "Guji",
+  "variety": "Heirloom",
+  "process": "natural",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Orange",
+    "Jelly",
+    "Grapefruit lemonade"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-06-10",
+  "price": 17.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/dak-summer-rise/17618",
+  "brews": []
+}

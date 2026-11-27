@@ -1,0 +1,24 @@
+{
+  "name": "Milky Cake",
+  "roastery": "DAK Coffee Roasters",
+  "origin": "Colombia",
+  "region": "Cauca",
+  "variety": "Castillo",
+  "process": "experimental",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Honey",
+    "Pistachio",
+    "Cardamom",
+    "Vanilla cake"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-04-13",
+  "price": 16.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/dak-milky-cake/9628",
+  "brews": []
+}

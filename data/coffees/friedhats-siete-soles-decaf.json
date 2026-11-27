@@ -1,0 +1,23 @@
+{
+  "name": "Siete Soles No-Caf",
+  "roastery": "Friedhats Coffee",
+  "origin": "Colombia",
+  "region": "Huila",
+  "variety": "Castillo, Colombia",
+  "process": "natural",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Milk chocolate",
+    "Green tea",
+    "Dates"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": true,
+  "firstTasted": "2026-06-01",
+  "price": 19.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/friedhats-siete-soles-decaf/20196",
+  "brews": []
+}

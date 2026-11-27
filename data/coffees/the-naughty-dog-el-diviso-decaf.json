@@ -1,0 +1,24 @@
+{
+  "name": "El Diviso Decaf",
+  "roastery": "The Naughty Dog",
+  "origin": "Colombia",
+  "region": "Huila",
+  "variety": "Pink Bourbon",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Milk chocolate",
+    "Tropical fruit",
+    "Gummy bears",
+    "Malinové PEZ bonbony"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": true,
+  "firstTasted": "2026-04-21",
+  "price": 17.9,
+  "weightG": 200,
+  "link": "https://www.kofio.co/coffee/the-naughty-dog-el-diviso-decaf/19895",
+  "brews": []
+}

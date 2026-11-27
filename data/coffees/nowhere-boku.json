@@ -1,0 +1,23 @@
+{
+  "name": "Boku",
+  "roastery": "Nowhere Coffee Roasters",
+  "origin": "Ethiopia",
+  "region": "Guji",
+  "variety": "74158",
+  "process": "natural",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Almond",
+    "Jahoda",
+    "Broskev"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-04-21",
+  "price": 19.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/nowhere-boku/20396",
+  "brews": []
+}

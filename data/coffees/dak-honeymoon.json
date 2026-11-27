@@ -1,0 +1,23 @@
+{
+  "name": "Honeymoon",
+  "roastery": "DAK Coffee Roasters",
+  "origin": "Colombia",
+  "region": "Antioquia",
+  "variety": "Chiroso",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Honey",
+    "Rhubarb",
+    "Lemon peel"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-07-30",
+  "price": 19.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/dak-honeymoon/12630",
+  "brews": []
+}

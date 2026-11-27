@@ -1,0 +1,23 @@
+{
+  "name": "Lalesa Anaerobic",
+  "roastery": "Friedhats Coffee",
+  "origin": "Ethiopia",
+  "region": "Gedeb",
+  "variety": "Heirloom",
+  "process": "anaerobic",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Blackberry",
+    "Violets",
+    "Ananasové Tepache"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-03-02",
+  "price": 22.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/friedhats-lalesa-anaerobic/19849",
+  "brews": []
+}

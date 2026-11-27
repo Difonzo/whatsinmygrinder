@@ -1,0 +1,23 @@
+{
+  "name": "Groove",
+  "roastery": "Prodigal Coffee",
+  "origin": "Guatemala, Colombia, Ethiopia, Honduras",
+  "region": null,
+  "variety": "Heirloom, Red Bourbon, Pink Bourbon, Geisha",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Red grapefruit",
+    "Lesní plody",
+    "Kořenové pivo"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-10-09",
+  "price": 27.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/prodigal-groove/18529",
+  "brews": []
+}

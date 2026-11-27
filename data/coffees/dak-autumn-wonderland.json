@@ -1,0 +1,23 @@
+{
+  "name": "Autumn Wonderland",
+  "roastery": "DAK Coffee Roasters",
+  "origin": "Colombia",
+  "region": "Tolima",
+  "variety": "Red Bourbon",
+  "process": "anaerobic",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Raisins",
+    "Apple compote",
+    "Raspberry coulis"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-10-09",
+  "price": 18.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/dak-autumn-wonderland/18546",
+  "brews": []
+}

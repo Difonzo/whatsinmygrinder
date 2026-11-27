@@ -1,0 +1,23 @@
+{
+  "name": "Sarai Jimenez",
+  "roastery": "September Coffee",
+  "origin": "Guatemala",
+  "region": "Santa Rosa",
+  "variety": "Red Catuai",
+  "process": "washed",
+  "roast": "medium",
+  "brewMethod": "espresso",
+  "packageNotes": [
+    "Juicy citrus",
+    "Vanilla",
+    "Cashew"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-06-01",
+  "price": 17.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/september-sarai-jimenez/20830",
+  "brews": []
+}

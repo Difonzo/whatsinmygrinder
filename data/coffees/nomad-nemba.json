@@ -1,0 +1,23 @@
+{
+  "name": "Nemba",
+  "roastery": "Nomad Coffee",
+  "origin": "Burundi",
+  "region": "Kayanza",
+  "variety": "Red Bourbon",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Caramel",
+    "Green apple",
+    "Lemon"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2025-06-10",
+  "price": 18.99,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/nomad-nemba/17520",
+  "brews": []
+}

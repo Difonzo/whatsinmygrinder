@@ -1,0 +1,23 @@
+{
+  "name": "Yaye",
+  "roastery": "Industra Coffee",
+  "origin": "Ethiopia",
+  "region": "Sidama",
+  "variety": "74158",
+  "process": "natural",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Peach",
+    "Raspberries",
+    "Meloun Cantaloupe"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-03-02",
+  "price": 17.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/industra-yaye/19215",
+  "brews": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Strawberry Jelly",
+  "roastery": "DAK Coffee Roasters",
+  "origin": "Ethiopia",
+  "region": "Arbegona",
+  "variety": "Ethiopia Landrace",
+  "process": "anaerobic",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Tangerines",
+    "Strawberry jam",
+    "Sweet cherries"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": false,
+  "firstTasted": "2026-01-15",
+  "price": 22.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/dak-strawberry-jelly/19596",
+  "brews": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Wilton Benitez Decaf",
+  "roastery": "Friedhats Coffee",
+  "origin": "Colombia",
+  "region": "Piendamo",
+  "variety": "Red Bourbon",
+  "process": "experimental",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Stone fruit",
+    "Cactus juice",
+    "Lemon thyme"
+  ],
+  "myNotes": null,
+  "rating": null,
+  "decaf": true,
+  "firstTasted": "2026-01-15",
+  "price": 22.9,
+  "weightG": 250,
+  "link": "https://www.kofio.co/coffee/friedhats-wilton-benitez-decaf/17456",
+  "brews": []
+}
