@@ -6,9 +6,13 @@ Un diario personale per tenere traccia dei caffè assaggiati: classifiche, stati
 
 ## Schermate
 
-| Classifica | Archivio |
-| --- | --- |
-| ![Anteprima della classifica con dati fittizi](docs/screenshots/classifica.svg) | ![Anteprima dell’archivio e dei filtri con dati fittizi](docs/screenshots/archivio.svg) |
+### Classifica
+
+![Anteprima della classifica con dati fittizi](docs/screenshots/classifica.svg)
+
+### Archivio
+
+![Anteprima dell’archivio e dei filtri con dati fittizi](docs/screenshots/archivio.svg)
 
 ## Avvio locale
 
