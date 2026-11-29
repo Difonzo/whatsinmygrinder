@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
   import { get } from 'svelte/store';
   import { coffees, splitOrigins } from '../lib/coffees';
   import type { Coffee } from '../lib/types';
@@ -20,35 +19,38 @@
   const canonical = (value: string, options: string[]) =>
     options.find((option) => sameText(option, value)) ?? value;
 
-  let filters: ArchiveFilters = {
+  let filters = $state<ArchiveFilters>({
     ...initial,
     origin: canonical(initial.origin, originOptions),
     roastery: canonical(initial.roastery, roasteryOptions),
     process: canonical(initial.process, processOptions)
-  };
-  let announcement = '';
+  });
+  let announcement = $state('');
   let announceTimer: ReturnType<typeof setTimeout> | undefined;
-
-  $: filtered = filterCoffees(coffees, filters);
-  $: activeFilters = Boolean(filters.search || filters.origin || filters.roastery || filters.brewMethod ||
-    filters.roast || filters.process || filters.decaf || filters.rating);
+  let filtered = $derived(filterCoffees(coffees, filters));
+  let activeFilters = $derived(Boolean(filters.search || filters.origin || filters.roastery || filters.brewMethod ||
+    filters.roast || filters.process || filters.decaf || filters.rating));
   const originCounts = countBy((coffee) => splitOrigins(coffee.origin));
   const roasteryCounts = countBy((coffee) => coffee.roastery ? [coffee.roastery] : []);
-  $: replaceFilters(filters);
-  $: scheduleAnnouncement(filtered.length);
 
-  onDestroy(() => clearTimeout(announceTimer));
+  $effect(() => {
+    replaceFilters(filters);
+  });
+  $effect(() => {
+    scheduleAnnouncement(filtered.length);
+    return () => clearTimeout(announceTimer);
+  });
 
   function countBy(getValues: (coffee: Coffee) => string[]) {
-    const counts = new Map<string, number>();
+    const counts: Record<string, number> = Object.create(null);
     coffees.forEach((coffee) => getValues(coffee).forEach((item) => {
       const key = item.trim().toLocaleLowerCase('en');
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+      counts[key] = (counts[key] ?? 0) + 1;
     }));
     return counts;
   }
-  function countFor(counts: Map<string, number>, item: string) {
-    return counts.get(item.trim().toLocaleLowerCase('en')) ?? 0;
+  function countFor(counts: Record<string, number>, item: string) {
+    return counts[item.trim().toLocaleLowerCase('en')] ?? 0;
   }
   function scheduleAnnouncement(count: number) {
     clearTimeout(announceTimer);
@@ -80,12 +82,12 @@
     <label><span>Rating</span><select bind:value={filters.rating}><option value="">All</option><option value="rated">Rated only</option><option value="unrated">Unrated</option></select></label>
     <label><span>Sort by</span><select bind:value={filters.sort}><option value="date">Date (newest)</option><option value="rating">Rating (highest)</option><option value="name">Name (A–Z)</option><option value="roastery">Roaster (A–Z)</option></select></label>
   </section>
-  <div class="results-bar"><p>Showing <strong>{filtered.length}</strong> of {coffees.length} coffees</p>{#if activeFilters}<button class="text-link" on:click={reset}>Reset filters <span aria-hidden="true">×</span></button>{/if}</div>
+  <div class="results-bar"><p>Showing <strong>{filtered.length}</strong> of {coffees.length} coffees</p>{#if activeFilters}<button class="text-link" onclick={reset}>Reset filters <span aria-hidden="true">×</span></button>{/if}</div>
   <p class="visually-hidden" aria-live="polite" aria-atomic="true">{announcement}</p>
   {#if filtered.length}
     <h2 class="visually-hidden">Coffee results</h2>
     <div class="coffee-grid">
       {#each filtered as coffee (coffee.slug)}<CoffeeCard {coffee} />{/each}
     </div>
-  {:else}<div class="empty-state"><p>No coffees match the filters.</p><button class="text-link" on:click={reset}>Clear filters →</button></div>{/if}
+  {:else}<div class="empty-state"><p>No coffees match the filters.</p><button class="text-link" onclick={reset}>Clear filters →</button></div>{/if}
 </main>

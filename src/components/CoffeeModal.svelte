@@ -1,12 +1,18 @@
 <script lang="ts">
-  import { createEventDispatcher, onMount, tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import type { Coffee } from '../lib/types';
   import { dateLabel, display, durationLabel, titleCase } from '../lib/coffees';
   import StarRating from './StarRating.svelte';
-  export let coffee: Coffee;
-  export let dev = false;
-  const dispatch = createEventDispatcher<{ close: void; edit: Coffee }>();
-  let dialog: HTMLElement;
+
+  interface Props {
+    coffee: Coffee;
+    dev?: boolean;
+    onclose?: () => void;
+    onedit?: (coffee: Coffee) => void;
+  }
+
+  let { coffee, dev = false, onclose, onedit }: Props = $props();
+  let dialog = $state<HTMLElement | null>(null);
   let previousFocus: HTMLElement | null = null;
 
   onMount(() => {
@@ -47,7 +53,7 @@
     const elements = focusableElements();
     if (!elements.length) {
       event.preventDefault();
-      dialog.focus();
+      dialog?.focus();
       return;
     }
     const first = elements[0];
@@ -63,8 +69,8 @@
   }
 </script>
 
-<svelte:window on:keydown={(event) => event.key === 'Escape' && dispatch('close')} />
-<div class="modal-backdrop" role="presentation" on:click={(event) => event.target === event.currentTarget && dispatch('close')}>
+<svelte:window onkeydown={(event) => event.key === 'Escape' && onclose?.()} />
+<div class="modal-backdrop" role="presentation" onclick={(event) => event.target === event.currentTarget && onclose?.()}>
   <div
     class="coffee-modal"
     role="dialog"
@@ -72,9 +78,9 @@
     aria-labelledby="coffee-title"
     tabindex="-1"
     bind:this={dialog}
-    on:keydown={trapFocus}
+    onkeydown={trapFocus}
   >
-    <button class="modal-close" aria-label="Close details" on:click={() => dispatch('close')}>×</button>
+    <button class="modal-close" aria-label="Close details" onclick={() => onclose?.()}>×</button>
     <div class="modal-head">
       <p class="eyebrow">{coffee.roastery ?? 'ROASTERY NOT SPECIFIED'}{#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}</p>
       <h2 id="coffee-title">{coffee.name ?? 'Unnamed coffee'}</h2>
@@ -108,7 +114,7 @@
     {/if}
     <footer class="modal-footer">
       {#if coffee.link}<a class="button-link" href={coffee.link} target="_blank" rel="noopener noreferrer">View shop page <span aria-hidden="true">↗</span></a>{/if}
-      {#if dev}<button class="button-primary" on:click={() => dispatch('edit', coffee)}>Edit in Editor</button>{/if}
+      {#if dev}<button class="button-primary" onclick={() => onedit?.(coffee)}>Edit in Editor</button>{/if}
     </footer>
   </div>
 </div>

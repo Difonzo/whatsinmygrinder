@@ -11,15 +11,16 @@
   import type { Coffee } from './lib/types';
 
   const dev = import.meta.env.DEV;
-  let editorSlug: string | null = null;
-  let selectedCoffee: Coffee | null = null;
+  let editorSlug = $state<string | null>(null);
   let lastView: View = $route.view;
+  let selectedCoffee = $derived($route.coffee ? coffees.find((coffee) => coffee.slug === $route.coffee) ?? null : null);
 
-  $: selectedCoffee = $route.coffee ? coffees.find((coffee) => coffee.slug === $route.coffee) ?? null : null;
-  $: if ($route.view !== lastView) {
-    lastView = $route.view;
+  $effect(() => {
+    const view = $route.view;
+    if (view === lastView) return;
+    lastView = view;
     tick().then(() => document.getElementById('main')?.focus());
-  }
+  });
 
   function editCoffee(coffee: Coffee) {
     editorSlug = coffee.slug;
@@ -36,7 +37,7 @@
   }
 </script>
 
-<svelte:window on:hashchange={syncRouteFromLocation} on:popstate={handlePopState} />
+<svelte:window onhashchange={syncRouteFromLocation} onpopstate={handlePopState} />
 <div class="app-shell" inert={selectedCoffee !== null ? true : undefined}>
   <a class="skip-link" href="#main">Skip to content</a>
   <Header active={$route.view} {dev} />
@@ -59,5 +60,5 @@
   <footer class="site-footer"><span>WHATSINMYGRINDER</span><span>{coffees.length} coffees · made with curiosity</span></footer>
 </div>
 {#if selectedCoffee}
-  <CoffeeModal coffee={selectedCoffee} {dev} on:close={closeCoffee} on:edit={(event) => editCoffee(event.detail)} />
+  <CoffeeModal coffee={selectedCoffee} {dev} onclose={closeCoffee} onedit={editCoffee} />
 {/if}

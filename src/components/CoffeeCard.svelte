@@ -2,7 +2,7 @@
   import type { Coffee } from '../lib/types';
   import { dateLabel, splitOrigins } from '../lib/coffees';
   import StarRating from './StarRating.svelte';
-  export let coffee: Coffee;
+  let { coffee }: { coffee: Coffee } = $props();
 </script>
 
 <article class="coffee-card">

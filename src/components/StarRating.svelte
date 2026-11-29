@@ -1,11 +1,16 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
   import { starParts } from '../lib/stars';
-  export let rating: number | null = null;
-  export let interactive = false;
-  export let compact = false;
-  export let label = 'Rating';
-  const dispatch = createEventDispatcher<{ change: number }>();
+
+  interface Props {
+    rating?: number | null;
+    interactive?: boolean;
+    compact?: boolean;
+    label?: string;
+    onchange?: (rating: number) => void;
+  }
+
+  let { rating = null, interactive = false, compact = false, label = 'Rating', onchange }: Props = $props();
+  let parts = $derived(starParts(rating));
 
   function choose(event: MouseEvent) {
     if (!interactive) return;
@@ -22,7 +27,7 @@
     const rect = starElements[index].getBoundingClientRect();
     const offset = x - rect.left;
     root.focus();
-    dispatch('change', offset < 0 ? index : index + (offset < rect.width / 2 ? 0.5 : 1));
+    onchange?.(offset < 0 ? index : index + (offset < rect.width / 2 ? 0.5 : 1));
   }
 
   function handleKeydown(event: KeyboardEvent) {
@@ -39,7 +44,7 @@
     }
     if (next === null) return;
     event.preventDefault();
-    dispatch('change', next);
+    onchange?.(next);
   }
 </script>
 
@@ -54,18 +59,18 @@
     aria-valuemax="5"
     aria-valuenow={rating === null ? 0.5 : Math.max(0.5, rating)}
     aria-valuetext={rating === null ? 'Not rated' : `${rating} out of 5`}
-    on:click={choose}
-    on:keydown={handleKeydown}
+    onclick={choose}
+    onkeydown={handleKeydown}
   >
     <span class="stars" aria-hidden="true">
-      {#each starParts(rating) as part, index (index)}<span class:half={part === 'half'} class:empty={part === 'empty'}>★</span>{/each}
+      {#each parts as part, index (index)}<span class:half={part === 'half'} class:empty={part === 'empty'}>★</span>{/each}
     </span>
     {#if rating !== null}<span class="score" aria-hidden="true">{rating.toFixed(1)}</span>{/if}
   </span>
 {:else}
   <span class:compact class="rating" role="img" aria-label={rating === null ? 'Not rated' : `Rated ${rating} out of 5`}>
     <span class="stars" aria-hidden="true">
-      {#each starParts(rating) as part, index (index)}<span class:half={part === 'half'} class:empty={part === 'empty'}>★</span>{/each}
+      {#each parts as part, index (index)}<span class:half={part === 'half'} class:empty={part === 'empty'}>★</span>{/each}
     </span>
     {#if rating !== null}<span class="score" aria-hidden="true">{rating.toFixed(1)}</span>{/if}
   </span>

@@ -1,14 +1,18 @@
 <script lang="ts">
-  export let id: string;
-  export let value: string | null = null;
-  export let options: string[] = [];
-  export let placeholder = '';
+  interface Props {
+    id: string;
+    value?: string | null;
+    options?: string[];
+    placeholder?: string;
+  }
 
-  let open = false;
-  let activeIndex = -1;
-  let query = '';
+  let { id, value = $bindable(null), options = [], placeholder = '' }: Props = $props();
 
-  $: filtered = options.filter((option) => option.toLocaleLowerCase('en').includes(query.toLocaleLowerCase('en')));
+  let open = $state(false);
+  let activeIndex = $state(-1);
+  let query = $state('');
+
+  let filtered = $derived(options.filter((option) => option.toLocaleLowerCase('en').includes(query.toLocaleLowerCase('en'))));
 
   function handleInput(event: Event) {
     value = (event.currentTarget as HTMLInputElement).value || null;
@@ -61,10 +65,10 @@
     aria-expanded={open && filtered.length > 0}
     aria-controls={`${id}-listbox`}
     aria-activedescendant={open && filtered.length > 0 && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
-    on:input={handleInput}
-    on:focus={handleFocus}
-    on:blur={handleBlur}
-    on:keydown={handleKeydown}
+    oninput={handleInput}
+    onfocus={handleFocus}
+    onblur={handleBlur}
+    onkeydown={handleKeydown}
   />
   {#if open && filtered.length}
     <div class="suggestion-list" role="listbox" id={`${id}-listbox`}>
@@ -76,8 +80,8 @@
           tabindex="-1"
           aria-selected={index === activeIndex}
           class:active={index === activeIndex}
-          on:mousedown|preventDefault={() => choose(option)}
-          on:click={() => choose(option)}
+          onmousedown={(event) => { event.preventDefault(); choose(option); }}
+          onclick={() => choose(option)}
         >{option}</button>
       {/each}
     </div>
