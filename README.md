@@ -1,43 +1,92 @@
-# whatsinmygrinder
+<div align="center">
+  <img src="public/favicon.svg" width="72" height="72" alt="whatsinmygrinder" />
+  <h1>whatsinmygrinder</h1>
+  <p><strong>A personal specialty coffee journal.</strong></p>
+  <p>Rankings, stats, filters, and detailed coffee cards. All in JSON, with no database.</p>
+  <p>
+    <a href="https://svelte.dev/"><img src="https://img.shields.io/badge/Svelte-5-ff3e00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" /></a>
+    <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite" /></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" alt="MIT" /></a>
+  </p>
+</div>
 
-Un diario personale per tenere traccia dei caffè assaggiati: classifiche, statistiche, filtri e schede dettagliate. I dati sono file JSON versionati nel repository; non servono database o account.
+---
 
-> Le schermate qui sotto sono anteprime illustrative con **dati inventati**. Non mostrano l’archivio personale.
+## What's inside
 
-## Schermate
+- **Ranking** — essential stats, favourite coffees, and recent tastings.
+- **Archive** — search, combinable filters, and sorting.
+- **Coffee details** — description, personal notes, brews, and shop link.
+- **Themes** — three palettes, each with dark and light variants.
+- **Local editor** — edit JSON and import a product page during development.
 
-### Classifica
+> [!IMPORTANT]
+> Independent personal project. Not affiliated with, associated with, or endorsed by the brands mentioned.
 
-![Anteprima della classifica con dati fittizi](docs/screenshots/classifica.svg)
+> [!NOTE]
+> The screenshots below are illustrations with **mock data**. They do not show the personal archive.
 
-### Archivio
+## Screenshots
 
-![Anteprima dell’archivio e dei filtri con dati fittizi](docs/screenshots/archivio.svg)
+### Ranking
 
-## Avvio locale
+![Illustrative ranking preview with mock data](docs/screenshots/classifica.svg)
 
-Requisiti: Node.js 20 o superiore.
+### Archive
+
+![Illustrative archive and filter preview with mock data](docs/screenshots/archivio.svg)
+
+## Quick start
+
+Requirements: **Node.js 20 or newer**.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Apri l’indirizzo mostrato da Vite (di norma `http://localhost:5173`).
+Open the address shown by Vite, usually [localhost:5173](http://localhost:5173).
 
-## Funzionalità
+## Product import
 
-- **Classifica:** statistiche essenziali, caffè con il voto più alto e assaggi recenti.
-- **Archivio:** ricerca, filtri combinabili e ordinamento.
-- **Scheda caffè:** dettagli, note, estrazioni e link al negozio; si può condividere tramite URL.
-- **Temi:** palette scura calda e tema chiaro.
-- **Editor locale:** disponibile solo in `npm run dev`; consente di modificare o aggiungere schede JSON e importare dettagli da un URL Kofio.
+The local editor can read a product page from an HTTPS URL. The import is generic and uses, when available, JSON-LD structured data, Shopify pages, metadata, and specification tables. Results are best on shops that expose origin, process, variety, and tasting notes in a readable format; some sites still need manual corrections.
 
-## Dati
+The importer only accepts public pages and does not follow internal or private URLs. It remains a local tool and is not included in the public build.
 
-I record sono conservati in `data/coffees/*.json`. Il nome del file è lo slug del caffè e i JSON sono l’unica fonte dei dati. L’Editor locale salva direttamente in questa cartella; controlla le modifiche con Git prima di committarle.
+Multi-roaster retailers to try include Eight Ounce Coffee, Coffee Circle, Coffeedesk, Bean Bros, Singular Coffee, The Coffeevine, and Trade Coffee. Not every shop exposes the same data, so imports may need manual corrections.
 
-Il prezzo è conservato nei dati e modificabile nell’Editor, ma non viene mostrato nell’interfaccia pubblica.
+## Themes
+
+Themes are selected from the menu in the top-right corner and the preference is remembered by the browser.
+
+| Theme | Character | Status |
+| --- | --- | --- |
+| **Difonzo** | Warm espresso and amber | Default |
+| **Paolo** | Electric green and dark green | Ready |
+| **Lorenzo** | Colour to be defined | Temporarily uses Difonzo |
+
+To change the default theme in the repository, edit `siteConfig` in `src/lib/theme.ts`:
+
+```ts
+export const siteConfig = {
+  defaultPalette: 'paolo',
+  defaultMode: 'dark'
+};
+```
+
+Palettes are defined in `src/app.css` through the `data-palette` and `data-theme` attributes. If the browser has already saved a choice, it takes precedence over the repository default.
+
+## Data
+
+Records are stored in `data/coffees/*.json`. The filename is the coffee slug, and the JSON files are the only data source.
+
+- `description` — general coffee description, editable from the Editor.
+- `myNotes` — personal tasting notes.
+- `packageNotes` — aromatic notes from the packaging.
+- `price` — kept in the archive but **not shown on the public site**.
+
+The local Editor writes directly to the data folder: review changes with Git before committing them.
 
 ## Build
 
@@ -45,8 +94,12 @@ Il prezzo è conservato nei dati e modificabile nell’Editor, ma non viene most
 npm run build
 ```
 
-Gli asset statici pronti per la distribuzione vengono generati in `dist/`. Il repository include un workflow GitHub Actions per pubblicare `dist/` su GitHub Pages a ogni push su `main`. Per abilitarlo, seleziona **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
+Static assets are generated in `dist/`. The repository includes a GitHub Actions workflow to publish `dist/` to GitHub Pages on every push to `main`. To enable it, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
 
 ## Stack
 
 Vite · Svelte 5 · TypeScript
+
+## License
+
+Released under the [MIT license](LICENSE): you can use, modify, and redistribute it while keeping the copyright and license notice.

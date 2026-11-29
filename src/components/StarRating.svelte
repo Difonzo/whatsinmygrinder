@@ -13,11 +13,11 @@
   }
 </script>
 
-<span class:compact class="rating" aria-label={rating === null ? 'Non valutato' : `Voto ${rating} su 5`}>
+<span class:compact class="rating" aria-label={rating === null ? 'Not rated' : `Rated ${rating} out of 5`}>
   <span class="stars">
     {#each starParts(rating) as part, i}
       {#if interactive}
-        <button type="button" class:half={part === 'half'} class:empty={part === 'empty'} aria-label={`Imposta ${i + 1} stelle`} on:click={(event) => choose(event, i)}>★</button>
+        <button type="button" class:half={part === 'half'} class:empty={part === 'empty'} aria-label={`Set ${i + 1} stars`} on:click={(event) => choose(event, i)}>★</button>
       {:else}
         <span class:half={part === 'half'} class:empty={part === 'empty'} aria-hidden="true">★</span>
       {/if}

@@ -7,13 +7,13 @@
   const dispatch = createEventDispatcher<{ open: Coffee }>();
 </script>
 
-<button class="coffee-card" on:click={() => dispatch('open', coffee)} aria-label={`Apri ${coffee.name ?? 'caffè'}`}>
+<button class="coffee-card" on:click={() => dispatch('open', coffee)} aria-label={`Open ${coffee.name ?? 'coffee'}`}>
   <div class="card-top">
-    <span class="roastery">{coffee.roastery ?? 'Torrefattore sconosciuto'}</span>
+    <span class="roastery">{coffee.roastery ?? 'Unknown roaster'}</span>
     {#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}
   </div>
-  <h3>{coffee.name ?? 'Caffè senza nome'}</h3>
-  <p class="origin">{splitOrigins(coffee.origin).join(' · ') || 'Origine non indicata'}{#if coffee.region}<span> / {coffee.region}</span>{/if}</p>
+  <h3>{coffee.name ?? 'Unnamed coffee'}</h3>
+  <p class="origin">{splitOrigins(coffee.origin).join(' · ') || 'Origin not specified'}{#if coffee.region}<span> / {coffee.region}</span>{/if}</p>
   <div class="badges">
     {#if coffee.brewMethod}<span class="badge">{coffee.brewMethod}</span>{/if}
     {#if coffee.roast}<span class="badge">{coffee.roast}</span>{/if}

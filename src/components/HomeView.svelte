@@ -53,55 +53,55 @@
 </script>
 
 <main class="page home">
-  <section class="stats" aria-label="Statistiche archivio">
-    <a class="stat-link" href={archiveHref()}><strong>{coffees.length}</strong><span>caffè in archivio</span></a>
-    <a class="stat-link" href={archiveHref({ sort: 'roastery' })}><strong>{roasteries}</strong><span>roastery</span></a>
-    <a class="stat-link" href={archiveHref({ sort: 'name' })}><strong>{origins}</strong><span>origini</span></a>
-    <a class="stat-link" href={archiveHref({ brewMethod: 'filter,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'filter' || coffee.brewMethod === 'omni').length}</strong><span>caffè filtro</span></a>
-    <a class="stat-link" href={archiveHref({ brewMethod: 'espresso,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'espresso' || coffee.brewMethod === 'omni').length}</strong><span>caffè espresso</span></a>
-    <a class="stat-link" href={archiveHref(topRoastery ? { roastery: topRoastery.name } : {})} title="Più caffè con voto almeno 4; a parità, media più alta.">
-      <strong class="stat-text">{topRoastery?.name ?? '—'}</strong><span>roastery top</span>
+  <section class="stats" aria-label="Archive statistics">
+    <a class="stat-link" href={archiveHref()}><strong>{coffees.length}</strong><span>coffees in archive</span></a>
+    <a class="stat-link" href={archiveHref({ sort: 'roastery' })}><strong>{roasteries}</strong><span>roasteries</span></a>
+    <a class="stat-link" href={archiveHref({ sort: 'name' })}><strong>{origins}</strong><span>origins</span></a>
+    <a class="stat-link" href={archiveHref({ brewMethod: 'filter,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'filter' || coffee.brewMethod === 'omni').length}</strong><span>filter coffees</span></a>
+    <a class="stat-link" href={archiveHref({ brewMethod: 'espresso,omni' })}><strong>{coffees.filter((coffee) => coffee.brewMethod === 'espresso' || coffee.brewMethod === 'omni').length}</strong><span>espresso coffees</span></a>
+    <a class="stat-link" href={archiveHref(topRoastery ? { roastery: topRoastery.name } : {})} title="Most coffees rated 4 or higher; ties go to the higher average.">
+      <strong class="stat-text">{topRoastery?.name ?? '—'}</strong><span>top roastery</span>
     </a>
     <a class="stat-link" href={archiveHref(topOrigin ? { origin: topOrigin.name } : {})}>
-      <strong class="stat-text">{topOrigin?.name ?? '—'}</strong><span>origine top</span>
+      <strong class="stat-text">{topOrigin?.name ?? '—'}</strong><span>top origin</span>
     </a>
     <a class="stat-link" href={archiveHref(topProcess ? { process: topProcess.name } : {})}>
-      <strong class="stat-text">{topProcess?.name ? titleCase(topProcess.name) : '—'}</strong><span>processo top</span>
+      <strong class="stat-text">{topProcess?.name ? titleCase(topProcess.name) : '—'}</strong><span>top process</span>
     </a>
   </section>
 
   <section class="section ranking">
     <div class="section-heading">
-      <div><p class="eyebrow">I PREFERITI</p><h2>Classifica</h2></div>
-      <button class="text-link" on:click={() => dispatch('navigate', 'archive')}>Tutti i valutati nell’archivio <span>↗</span></button>
+      <div><p class="eyebrow">FAVOURITES</p><h2>Ranking</h2></div>
+      <button class="text-link" on:click={() => dispatch('navigate', 'archive')}>All rated coffees in the archive <span>↗</span></button>
     </div>
     {#if rated.length}
       <div class="ranking-list">
         {#each rated.slice(0, 10) as coffee, index}
           <button class="rank-row" on:click={() => dispatch('open', coffee)}>
             <span class="rank-number">#{String(index + 1).padStart(2, '0')}</span>
-            <div class="rank-name"><strong>{coffee.name ?? 'Caffè senza nome'}</strong><span>{coffee.roastery ?? '—'} · {splitOrigins(coffee.origin).join(', ') || 'origine non indicata'}</span></div>
+            <div class="rank-name"><strong>{coffee.name ?? 'Unnamed coffee'}</strong><span>{coffee.roastery ?? '—'} · {splitOrigins(coffee.origin).join(', ') || 'origin not specified'}</span></div>
             <span class="rank-notes">{coffee.packageNotes.slice(0, 3).join(' · ')}</span>
             <StarRating rating={coffee.rating} compact />
             <span class="row-arrow">↗</span>
           </button>
         {/each}
       </div>
-      {#if rated.length < 10}<p class="quiet-note">La classifica mostra {rated.length} {rated.length === 1 ? 'caffè valutato' : 'caffè valutati'}.</p>{/if}
+      {#if rated.length < 10}<p class="quiet-note">Showing {rated.length} {rated.length === 1 ? 'rated coffee' : 'rated coffees'}.</p>{/if}
     {:else}
-      <div class="empty-state"><p>Nessun caffè valutato per ora.</p>{#if dev}<button class="text-link" on:click={() => dispatch('navigate', 'editor')}>Aggiungi un voto nell’Editor →</button>{/if}</div>
+      <div class="empty-state"><p>No rated coffees yet.</p>{#if dev}<button class="text-link" on:click={() => dispatch('navigate', 'editor')}>Add a rating in the Editor →</button>{/if}</div>
     {/if}
   </section>
 
   <section class="section">
     <div class="section-heading">
-      <div><p class="eyebrow">APPENA ASSAGGIATI</p><h2>Ultimi caffè</h2></div>
-      <button class="text-link" on:click={() => dispatch('navigate', 'archive')}>Vai all’archivio completo <span>→</span></button>
+      <div><p class="eyebrow">RECENTLY TASTED</p><h2>Latest coffees</h2></div>
+      <button class="text-link" on:click={() => dispatch('navigate', 'archive')}>Go to the full archive <span>→</span></button>
     </div>
     {#if recent.length}
       <div class="coffee-grid recent-grid">
         {#each recent as coffee}<CoffeeCard {coffee} on:open={(event) => dispatch('open', event.detail)} />{/each}
       </div>
-    {:else}<p class="quiet-note">Non ci sono ancora date di assaggio nell’archivio.</p>{/if}
+    {:else}<p class="quiet-note">No tasting dates in the archive yet.</p>{/if}
   </section>
 </main>

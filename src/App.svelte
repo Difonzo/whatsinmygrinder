@@ -67,7 +67,7 @@
   {:else if dev}
     <EditorView initialSlug={editorSlug} />
   {/if}
-  <footer class="site-footer"><span>WHATSINMYGRINDER</span><span>{coffees.length} caffè · fatto con curiosità</span></footer>
+  <footer class="site-footer"><span>WHATSINMYGRINDER</span><span>{coffees.length} coffees · made with curiosity</span></footer>
 </div>
 {#if selectedCoffee}
   <CoffeeModal coffee={selectedCoffee} {dev} on:close={closeCoffee} on:edit={(event) => editCoffee(event.detail)} />

@@ -11,6 +11,7 @@ export interface Brew {
 
 export interface CoffeeData {
   name: string | null;
+  description: string | null;
   roastery: string | null;
   origin: string | null;
   region: string | null;
@@ -34,14 +35,14 @@ export interface Coffee extends CoffeeData {
 }
 
 export const coffeeKeys: (keyof CoffeeData)[] = [
-  'name', 'roastery', 'origin', 'region', 'variety', 'process', 'roast',
+  'name', 'description', 'roastery', 'origin', 'region', 'variety', 'process', 'roast',
   'brewMethod', 'packageNotes', 'myNotes', 'rating', 'decaf', 'firstTasted',
   'price', 'weightG', 'link', 'brews'
 ];
 
 export function emptyCoffee(): CoffeeData {
   return {
-    name: null, roastery: null, origin: null, region: null, variety: null,
+    name: null, description: null, roastery: null, origin: null, region: null, variety: null,
     process: null, roast: null, brewMethod: null, packageNotes: [], myNotes: null,
     rating: null, decaf: false, firstTasted: null, price: null, weightG: null,
     link: null, brews: []

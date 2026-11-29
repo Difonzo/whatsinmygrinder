@@ -18,10 +18,10 @@
   $: roasteries = [...new Set(coffees.map((coffee) => coffee.roastery).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b));
   $: processes = [...new Set(coffees.map((coffee) => coffee.process).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b));
   $: filtered = coffees.filter((coffee) => {
-    const haystack = [coffee.name, coffee.roastery, coffee.origin, coffee.region, coffee.variety, coffee.process, coffee.packageNotes.join(' '), coffee.myNotes]
-      .filter(Boolean).join(' ').toLocaleLowerCase('it');
+    const haystack = [coffee.name, coffee.description, coffee.roastery, coffee.origin, coffee.region, coffee.variety, coffee.process, coffee.packageNotes.join(' '), coffee.myNotes]
+      .filter(Boolean).join(' ').toLocaleLowerCase('en');
     const methods = brewMethod.split(',').filter(Boolean);
-    return (!search || haystack.includes(search.trim().toLocaleLowerCase('it'))) &&
+    return (!search || haystack.includes(search.trim().toLocaleLowerCase('en'))) &&
       (!origin || splitOrigins(coffee.origin).includes(origin)) &&
       (!roastery || coffee.roastery === roastery) &&
       (!methods.length || methods.includes(coffee.brewMethod ?? '')) &&
@@ -64,25 +64,25 @@
 
 <main class="page archive">
   <section class="page-title">
-    <p class="eyebrow">IL MIO ARCHIVIO</p>
-    <h1>Tutti i caffè</h1>
-    <p>Un posto per ricordare ogni origine, processo e tazza.</p>
+    <p class="eyebrow">MY ARCHIVE</p>
+    <h1>All coffees</h1>
+    <p>A place to remember every origin, process, and cup.</p>
   </section>
-  <section class="filters" aria-label="Filtri archivio">
-    <label class="search-field"><span aria-hidden="true">⌕</span><input bind:value={search} placeholder="Cerca caffè, note, origine…" aria-label="Cerca nell’archivio" /></label>
-    <label><span>Origine</span><select bind:value={origin}><option value="">Tutte</option>{#each origins as item}<option value={item}>{item} ({originCounts.get(item) ?? 0})</option>{/each}</select></label>
-    <label><span>Torrefattore</span><select bind:value={roastery}><option value="">Tutti</option>{#each roasteries as item}<option value={item}>{item} ({roasteryCounts.get(item) ?? 0})</option>{/each}</select></label>
-    <label><span>Metodo</span><select bind:value={brewMethod}><option value="">Tutti</option><option value="filter">Filter</option><option value="espresso">Espresso</option><option value="omni">Omni</option><option value="filter,omni">Filter + Omni</option><option value="espresso,omni">Espresso + Omni</option></select></label>
-    <label><span>Tostatura</span><select bind:value={roast}><option value="">Tutte</option><option value="light">Light</option><option value="medium">Medium</option><option value="dark">Dark</option></select></label>
-    <label><span>Processo</span><select bind:value={process}><option value="">Tutti</option>{#each processes as item}<option value={item}>{item}</option>{/each}</select></label>
-    <label><span>Decaf</span><select bind:value={decaf}><option value="">Tutti</option><option value="no">No decaf</option><option value="yes">Solo decaf</option></select></label>
-    <label><span>Valutazione</span><select bind:value={rating}><option value="">Tutti</option><option value="rated">Solo valutati</option><option value="unrated">Da valutare</option></select></label>
-    <label><span>Ordina per</span><select bind:value={sort}><option value="date">Data (più recenti)</option><option value="rating">Voto (più alti)</option><option value="name">Nome (A–Z)</option><option value="roastery">Torrefattore (A–Z)</option></select></label>
+  <section class="filters" aria-label="Archive filters">
+    <label class="search-field"><span aria-hidden="true">⌕</span><input bind:value={search} placeholder="Search coffee, notes, origin…" aria-label="Search the archive" /></label>
+    <label><span>Origin</span><select bind:value={origin}><option value="">All</option>{#each origins as item}<option value={item}>{item} ({originCounts.get(item) ?? 0})</option>{/each}</select></label>
+    <label><span>Roaster</span><select bind:value={roastery}><option value="">All</option>{#each roasteries as item}<option value={item}>{item} ({roasteryCounts.get(item) ?? 0})</option>{/each}</select></label>
+    <label><span>Brew method</span><select bind:value={brewMethod}><option value="">All</option><option value="filter">Filter</option><option value="espresso">Espresso</option><option value="omni">Omni</option><option value="filter,omni">Filter + Omni</option><option value="espresso,omni">Espresso + Omni</option></select></label>
+    <label><span>Roast</span><select bind:value={roast}><option value="">All</option><option value="light">Light</option><option value="medium">Medium</option><option value="dark">Dark</option></select></label>
+    <label><span>Process</span><select bind:value={process}><option value="">All</option>{#each processes as item}<option value={item}>{item}</option>{/each}</select></label>
+    <label><span>Decaf</span><select bind:value={decaf}><option value="">All</option><option value="no">Non-decaf</option><option value="yes">Decaf only</option></select></label>
+    <label><span>Rating</span><select bind:value={rating}><option value="">All</option><option value="rated">Rated only</option><option value="unrated">Unrated</option></select></label>
+    <label><span>Sort by</span><select bind:value={sort}><option value="date">Date (newest)</option><option value="rating">Rating (highest)</option><option value="name">Name (A–Z)</option><option value="roastery">Roaster (A–Z)</option></select></label>
   </section>
-  <div class="results-bar"><p>Mostrati <strong>{filtered.length}</strong> di {coffees.length} caffè</p>{#if activeFilters}<button class="text-link" on:click={reset}>Reset filtri <span>×</span></button>{/if}</div>
+  <div class="results-bar"><p>Showing <strong>{filtered.length}</strong> of {coffees.length} coffees</p>{#if activeFilters}<button class="text-link" on:click={reset}>Reset filters <span>×</span></button>{/if}</div>
   {#if filtered.length}
     <div class="coffee-grid">
       {#each filtered as coffee (coffee.slug)}<CoffeeCard {coffee} on:open={(event) => dispatch('open', event.detail)} />{/each}
     </div>
-  {:else}<div class="empty-state"><p>Nessun caffè corrisponde ai filtri.</p><button class="text-link" on:click={reset}>Azzera la ricerca →</button></div>{/if}
+  {:else}<div class="empty-state"><p>No coffees match the filters.</p><button class="text-link" on:click={reset}>Clear filters →</button></div>{/if}
 </main>

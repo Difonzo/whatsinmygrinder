@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
-  <title id="title">Anteprima illustrativa dell’archivio</title>
-  <desc id="desc">Schermata fittizia dell’archivio con ricerca e filtri combinabili. Tutti i dati sono inventati.</desc>
+  <title id="title">Illustrative archive preview</title>
+  <desc id="desc">Mock archive screen with search and combinable filters. All data is fictional.</desc>
   <defs>
     <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
       <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -19,22 +19,22 @@
   <text x="59" y="54" fill="#0c0b0a" font-size="24" font-weight="700" class="serif">w.</text>
   <text x="106" y="43" fill="#e8e6e3" font-size="17" font-weight="700">whatsinmygrinder</text>
   <text x="106" y="60" fill="#8f8884" font-size="9" class="mono">PERSONAL COFFEE JOURNAL</text>
-  <text x="1045" y="51" fill="#8f8884" font-size="14">Classifica</text>
-  <text x="1158" y="51" fill="#e8e6e3" font-size="14">Archivio</text>
+  <text x="1045" y="51" fill="#8f8884" font-size="14">Ranking</text>
+  <text x="1158" y="51" fill="#e8e6e3" font-size="14">Archive</text>
   <path d="M1157 76h57" stroke="#ff7a1a" stroke-width="2"/>
   <text x="1256" y="51" fill="#8f8884" font-size="14">Editor</text>
   <circle cx="1304" cy="46" r="3" fill="#ff7a1a"/>
   <rect x="1342" y="27" width="36" height="36" fill="none" stroke="#3a2a1e"/>
   <text x="1352" y="51" fill="#8f8884" font-size="20">☼</text>
 
-  <text x="48" y="128" fill="#ffa45c" font-size="11" class="mono">IL MIO ARCHIVIO</text>
-  <text x="48" y="177" fill="#e8e6e3" font-size="42" class="serif">Tutti i caffè</text>
-  <text x="48" y="205" fill="#8f8884" font-size="14">Un posto per ricordare ogni origine, processo e tazza.</text>
+  <text x="48" y="128" fill="#ffa45c" font-size="11" class="mono">MY ARCHIVE</text>
+  <text x="48" y="177" fill="#e8e6e3" font-size="42" class="serif">All coffees</text>
+  <text x="48" y="205" fill="#8f8884" font-size="14">A place to remember every origin, process, and cup.</text>
 
   <rect x="48" y="230" width="1344" height="210" fill="#141211" stroke="#3a2a1e"/>
   <g fill="#8f8884" font-size="11">
-    <text x="68" y="258">CERCA</text><text x="396" y="258">ORIGINE</text><text x="660" y="258">TORREFATTORE</text><text x="924" y="258">METODO</text>
-    <text x="68" y="349">TOSTATURA</text><text x="332" y="349">PROCESSO</text><text x="596" y="349">DECAF</text><text x="860" y="349">VALUTAZIONE</text><text x="1124" y="349">ORDINA PER</text>
+    <text x="68" y="258">SEARCH</text><text x="396" y="258">ORIGIN</text><text x="660" y="258">ROASTER</text><text x="924" y="258">BREW METHOD</text>
+    <text x="68" y="349">ROAST</text><text x="332" y="349">PROCESS</text><text x="596" y="349">DECAF</text><text x="860" y="349">RATING</text><text x="1124" y="349">SORT BY</text>
   </g>
   <g fill="#0c0b0a" stroke="#3a2a1e">
     <rect x="68" y="269" width="305" height="48"/><rect x="396" y="269" width="244" height="48"/>
@@ -43,91 +43,91 @@
     <rect x="596" y="360" width="244" height="48"/><rect x="860" y="360" width="244" height="48"/>
     <rect x="1124" y="360" width="244" height="48"/>
   </g>
-  <text x="84" y="299" fill="#8f8884" font-size="14">⌕  Cerca caffè, note, origine…</text>
+  <text x="84" y="299" fill="#8f8884" font-size="14">⌕  Search coffee, notes, origin…</text>
   <g fill="#e8e6e3" font-size="13">
-    <text x="412" y="299">Colombia (8)⌄</text><text x="676" y="299">Tutti⌄</text><text x="940" y="299">Filter⌄</text>
-    <text x="84" y="390">Tutte⌄</text><text x="348" y="390">Washed⌄</text><text x="612" y="390">Tutti⌄</text>
-    <text x="876" y="390">Solo valutati⌄</text><text x="1140" y="390">Data (più recenti)⌄</text>
+    <text x="412" y="299">Colombia (8)⌄</text><text x="676" y="299">All⌄</text><text x="940" y="299">Filter⌄</text>
+    <text x="84" y="390">All⌄</text><text x="348" y="390">Washed⌄</text><text x="612" y="390">All⌄</text>
+    <text x="876" y="390">Rated only⌄</text><text x="1140" y="390">Date (newest)⌄</text>
   </g>
-  <text x="48" y="477" fill="#8f8884" font-size="13">Mostrati <tspan fill="#e8e6e3" font-weight="700">8</tspan> di 32 caffè</text>
-  <text x="1290" y="477" fill="#ffa45c" font-size="13">Reset filtri ×</text>
+  <text x="48" y="477" fill="#8f8884" font-size="13">Showing <tspan fill="#e8e6e3" font-weight="700">8</tspan> of 32 coffees</text>
+  <text x="1290" y="477" fill="#ffa45c" font-size="13">Reset filters ×</text>
 
   <g transform="translate(48 502)">
     <g>
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">NEBBIA ROASTERS</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Loto di Sera</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">FOG ROASTERS</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Evening Lotus</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Colombia / Huila</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Filter</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Light</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Washed</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★★</text><text x="325" y="161" fill="#8f8884" font-size="11">12 set 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Pesca · Gelsomino · Miele</text>
+      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★★</text><text x="325" y="161" fill="#8f8884" font-size="11">12 Sep 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Peach · Jasmine · Honey</text>
     </g>
     <g transform="translate(456)">
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">RIVA ALTA</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Bosco di Vetro</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">HIGH RIDGE</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Glass Grove</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Rwanda / Nyamasheke</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Filter</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Light</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Natural</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★◐</text><text x="325" y="161" fill="#8f8884" font-size="11">08 set 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Tè nero · Prugna · Cacao</text>
+      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★◐</text><text x="325" y="161" fill="#8f8884" font-size="11">08 Sep 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Black tea · Plum · Cocoa</text>
     </g>
     <g transform="translate(912)">
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">ORSA COFFEE</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Pesca Chiara</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">BEAR COFFEE</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Light Peach</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Colombia / Tolima</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Omni</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Light</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Washed</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★☆</text><text x="325" y="161" fill="#8f8884" font-size="11">03 set 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Bergamotto · Fiori · Albicocca</text>
+      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★☆</text><text x="325" y="161" fill="#8f8884" font-size="11">03 Sep 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Bergamot · Flowers · Apricot</text>
     </g>
   </g>
   <g transform="translate(48 712)">
     <g>
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">ORSA COFFEE</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Sole di Carta</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">BEAR COFFEE</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Paper Sun</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Colombia / Cauca</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Filter</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Light</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Honey</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★☆☆</text><text x="325" y="161" fill="#8f8884" font-size="11">28 ago 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Mandorla · Mela · Caramello</text>
+      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★☆☆</text><text x="325" y="161" fill="#8f8884" font-size="11">28 Aug 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Almond · Apple · Caramel</text>
     </g>
     <g transform="translate(456)">
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">NEBBIA ROASTERS</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Notte Lieve</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">FOG ROASTERS</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Gentle Night</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Colombia / Huila</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Espresso</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Medium</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Natural</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#8a5a2e" font-size="14">☆☆☆☆☆</text><text x="325" y="161" fill="#8f8884" font-size="11">22 ago 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Note aromatiche non indicate</text>
+      <text x="22" y="161" fill="#8a5a2e" font-size="14">☆☆☆☆☆</text><text x="325" y="161" fill="#8f8884" font-size="11">22 Aug 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Aromatic notes not specified</text>
     </g>
     <g transform="translate(912)">
       <rect width="432" height="190" fill="#141211" stroke="#3a2a1e"/>
-      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">RIVA ALTA</text>
-      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Acqua di Bosco</text>
+      <text x="22" y="30" fill="#ffa45c" font-size="11" font-weight="700" class="mono">HIGH RIDGE</text>
+      <text x="22" y="62" fill="#e8e6e3" font-size="22" class="serif">Forest Water</text>
       <text x="22" y="84" fill="#8f8884" font-size="13">Colombia / Nariño</text>
       <rect x="22" y="99" width="54" height="24" fill="none" stroke="#3a2a1e"/><text x="34" y="115" fill="#8f8884" font-size="10">Omni</text>
       <rect x="84" y="99" width="52" height="24" fill="none" stroke="#3a2a1e"/><text x="95" y="115" fill="#8f8884" font-size="10">Light</text>
       <rect x="144" y="99" width="60" height="24" fill="none" stroke="#3a2a1e"/><text x="154" y="115" fill="#8f8884" font-size="10">Washed</text>
       <path d="M22 138h388" stroke="#3a2a1e"/>
-      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★☆</text><text x="325" y="161" fill="#8f8884" font-size="11">15 ago 2026</text>
-      <text x="22" y="181" fill="#8f8884" font-size="11">Pera · Fiori bianchi · Tè</text>
+      <text x="22" y="161" fill="#ff7a1a" font-size="14">★★★★☆</text><text x="325" y="161" fill="#8f8884" font-size="11">15 Aug 2026</text>
+      <text x="22" y="181" fill="#8f8884" font-size="11">Pear · White flowers · Tea</text>
     </g>
   </g>
   <rect x="1120" y="956" width="272" height="25" fill="#21160f" stroke="#8a5a2e"/>
-  <text x="1135" y="973" fill="#ffa45c" font-size="10" class="mono">ANTEPRIMA · DATI FITTIZI</text>
+  <text x="1135" y="973" fill="#ffa45c" font-size="10" class="mono">PREVIEW · MOCK DATA</text>
 </svg>

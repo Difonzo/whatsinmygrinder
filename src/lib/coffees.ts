@@ -19,7 +19,7 @@ export function dateLabel(date: string | null): string {
   const parsed = new Date(`${date}T00:00:00`);
   return Number.isNaN(parsed.valueOf())
     ? date
-    : new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }).format(parsed);
+    : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(parsed);
 }
 
 export function display(value: string | number | null | undefined): string {
