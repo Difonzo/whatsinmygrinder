@@ -57,9 +57,7 @@ export function localEditorPlugin(root: string): Plugin {
               return send(res, 400, { error: 'Invalid slug or data.' });
             }
             const source = data as Record<string, unknown>;
-            const ordered: Record<string, unknown> = Object.fromEntries(
-              coffeeKeys.map((key) => [key, source[key] ?? null])
-            );
+            const ordered: Record<string, unknown> = Object.fromEntries(coffeeKeys.map((key) => [key, source[key] ?? null]));
             if (!Array.isArray(ordered.packageNotes)) ordered.packageNotes = [];
             if (!Array.isArray(ordered.brews)) ordered.brews = [];
             ordered.decaf = source.decaf === true;

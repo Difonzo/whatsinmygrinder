@@ -35,9 +35,24 @@ export interface Coffee extends CoffeeData {
 }
 
 export const coffeeKeys: (keyof CoffeeData)[] = [
-  'name', 'description', 'roastery', 'origin', 'region', 'variety', 'process', 'roast',
-  'brewMethod', 'packageNotes', 'myNotes', 'rating', 'decaf', 'firstTasted',
-  'price', 'weightG', 'link', 'brews'
+  'name',
+  'description',
+  'roastery',
+  'origin',
+  'region',
+  'variety',
+  'process',
+  'roast',
+  'brewMethod',
+  'packageNotes',
+  'myNotes',
+  'rating',
+  'decaf',
+  'firstTasted',
+  'price',
+  'weightG',
+  'link',
+  'brews'
 ];
 
 const ROASTS = ['light', 'medium', 'dark'] as const;
@@ -45,10 +60,24 @@ const BREW_METHODS = ['filter', 'espresso', 'omni'] as const;
 
 export function emptyCoffee(): CoffeeData {
   return {
-    name: null, description: null, roastery: null, origin: null, region: null, variety: null,
-    process: null, roast: null, brewMethod: null, packageNotes: [], myNotes: null,
-    rating: null, decaf: false, firstTasted: null, price: null, weightG: null,
-    link: null, brews: []
+    name: null,
+    description: null,
+    roastery: null,
+    origin: null,
+    region: null,
+    variety: null,
+    process: null,
+    roast: null,
+    brewMethod: null,
+    packageNotes: [],
+    myNotes: null,
+    rating: null,
+    decaf: false,
+    firstTasted: null,
+    price: null,
+    weightG: null,
+    link: null,
+    brews: []
   };
 }
 
@@ -63,11 +92,7 @@ function asText(value: unknown): string | null {
 }
 
 function asNumber(value: unknown): number | null {
-  const number = typeof value === 'number'
-    ? value
-    : typeof value === 'string' && value.trim() !== ''
-      ? Number(value)
-      : Number.NaN;
+  const number = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : Number.NaN;
   return Number.isFinite(number) ? number : null;
 }
 
@@ -97,7 +122,12 @@ function asNotes(value: unknown): string[] {
     return value.map(asText).filter((note): note is string => note !== null);
   }
   const text = asText(value);
-  return text ? text.split(',').map((note) => note.trim()).filter(Boolean) : [];
+  return text
+    ? text
+        .split(',')
+        .map((note) => note.trim())
+        .filter(Boolean)
+    : [];
 }
 
 function asBrew(value: unknown): Brew | null {
@@ -115,9 +145,7 @@ function asBrew(value: unknown): Brew | null {
 }
 
 function asBrews(value: unknown): Brew[] {
-  return Array.isArray(value)
-    ? value.map(asBrew).filter((brew): brew is Brew => brew !== null)
-    : [];
+  return Array.isArray(value) ? value.map(asBrew).filter((brew): brew is Brew => brew !== null) : [];
 }
 
 export function orderCoffeeData(data: CoffeeData): CoffeeData {

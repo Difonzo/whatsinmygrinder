@@ -19,7 +19,8 @@ describe('stripMarkup', () => {
 
 describe('parseMeta', () => {
   it('reads property, name and itemprop', () => {
-    const html = '<meta property="og:title" content="ACME"><meta name="description" content="A &amp; B"><meta itemprop="price" content="12.5">';
+    const html =
+      '<meta property="og:title" content="ACME"><meta name="description" content="A &amp; B"><meta itemprop="price" content="12.5">';
     expect(parseMeta(html)).toEqual({
       'og:title': 'ACME',
       description: 'A & B',

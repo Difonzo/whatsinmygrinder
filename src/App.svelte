@@ -13,7 +13,7 @@
   const dev = import.meta.env.DEV;
   let editorSlug = $state<string | null>(null);
   let lastView: View = $route.view;
-  let selectedCoffee = $derived($route.coffee ? coffees.find((coffee) => coffee.slug === $route.coffee) ?? null : null);
+  let selectedCoffee = $derived($route.coffee ? (coffees.find((coffee) => coffee.slug === $route.coffee) ?? null) : null);
 
   $effect(() => {
     const view = $route.view;

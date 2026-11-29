@@ -11,10 +11,18 @@ export interface JsonLdData {
 export function decodeEntities(value: string): string {
   return value
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
-      try { return String.fromCodePoint(parseInt(hex, 16)); } catch { return ' '; }
+      try {
+        return String.fromCodePoint(parseInt(hex, 16));
+      } catch {
+        return ' ';
+      }
     })
     .replace(/&#(\d+);/g, (_, code) => {
-      try { return String.fromCodePoint(Number(code)); } catch { return ' '; }
+      try {
+        return String.fromCodePoint(Number(code));
+      } catch {
+        return ' ';
+      }
     })
     .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -31,8 +39,15 @@ export function stripMarkup(value: string, keepLines = false): string {
     .replace(/<br\s*\/?>/gi, keepLines ? '\n' : ' ')
     .replace(/<\/(p|div|li|tr|h[1-6])>/gi, keepLines ? '\n' : ' ')
     .replace(/<[^>]*>/g, ' ');
-  text = decodeEntities(text).replace(/\r/g, '').replace(/[ \t]+/g, ' ');
-  return keepLines ? text.replace(/\n\s+/g, '\n').replace(/\n{3,}/g, '\n\n').trim() : text.trim();
+  text = decodeEntities(text)
+    .replace(/\r/g, '')
+    .replace(/[ \t]+/g, ' ');
+  return keepLines
+    ? text
+        .replace(/\n\s+/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+    : text.trim();
 }
 
 export function clean(value: string): string {
@@ -88,17 +103,23 @@ export function parseJsonLd(html: string): JsonLdData {
     Object.values(value).forEach(walk);
   };
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try { walk(JSON.parse(match[1].trim())); } catch { /* JSON-LD non valido */ }
+    try {
+      walk(JSON.parse(match[1].trim()));
+    } catch {
+      /* JSON-LD non valido */
+    }
   }
   const score = (candidate: any) => {
     const type = Array.isArray(candidate['@type']) ? candidate['@type'].join(' ') : String(candidate['@type'] ?? '');
     const name = textValue(candidate.name);
     const brand = textValue(candidate.brand);
-    return (/\bProductGroup\b/i.test(type) ? 6 : 0) +
+    return (
+      (/\bProductGroup\b/i.test(type) ? 6 : 0) +
       (name && name.toLowerCase() !== brand.toLowerCase() ? 4 : 0) +
       (candidate.offers ? 2 : 0) +
       (candidate.hasVariant ? 2 : 0) +
-      (textValue(candidate.description).length >= 80 ? 1 : 0);
+      (textValue(candidate.description).length >= 80 ? 1 : 0)
+    );
   };
   products.sort((a, b) => score(b) - score(a));
   const product = products[0];
@@ -115,7 +136,7 @@ export function parseJsonLd(html: string): JsonLdData {
   });
   const variants = product.hasVariant ? [product.hasVariant].flat(3) : [];
   const variant = variants.find((candidate: any) => candidate?.offers) ?? {};
-  const offers = Array.isArray(product.offers) ? product.offers[0] : product.offers ?? variant.offers;
+  const offers = Array.isArray(product.offers) ? product.offers[0] : (product.offers ?? variant.offers);
   const description = textValue(product.description) || textValue(variant.description);
   return {
     name: textValue(product.name) || undefined,
@@ -129,14 +150,15 @@ export function parseJsonLd(html: string): JsonLdData {
 export function parseTables(html: string): Record<string, string> {
   const fields: Record<string, string> = {};
   for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
-      .map((cell) => clean(cell[1]))
-      .filter(Boolean);
+    const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((cell) => clean(cell[1])).filter(Boolean);
     if (cells.length >= 2) {
       const label = cells[0].replace(/:$/, '').trim();
       let value = cells.slice(1).join(' ').trim();
       if (value.toLowerCase().startsWith(label.toLowerCase())) {
-        value = value.slice(label.length).replace(/^[\s:–—-]+/, '').trim();
+        value = value
+          .slice(label.length)
+          .replace(/^[\s:–—-]+/, '')
+          .trim();
       }
       if (label && value) fields[label.toLowerCase()] = value;
     }

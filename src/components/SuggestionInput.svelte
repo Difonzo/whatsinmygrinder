@@ -80,17 +80,49 @@
           tabindex="-1"
           aria-selected={index === activeIndex}
           class:active={index === activeIndex}
-          onmousedown={(event) => { event.preventDefault(); choose(option); }}
+          onmousedown={(event) => {
+            event.preventDefault();
+            choose(option);
+          }}
           onclick={() => choose(option)}
-        >{option}</button>
+        >
+          {option}
+        </button>
       {/each}
     </div>
   {/if}
 </div>
 
 <style>
-  .suggestion { position: relative; }
-  .suggestion-list { position: absolute; z-index: 60; top: calc(100% + 2px); left: 0; right: 0; max-height: 220px; overflow: auto; background: var(--surface-raised); border: 1px solid var(--line-strong); box-shadow: 0 8px 20px rgb(0 0 0 / .35); }
-  .suggestion-list button { display: block; width: 100%; padding: .42rem .55rem; border: 0; color: var(--text); background: transparent; text-align: left; font-size: .78rem; cursor: pointer; }
-  .suggestion-list button.active, .suggestion-list button:hover { color: var(--accent-hot); background: var(--surface-sunken); }
+  .suggestion {
+    position: relative;
+  }
+  .suggestion-list {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow: auto;
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  }
+  .suggestion-list button {
+    display: block;
+    width: 100%;
+    padding: 0.42rem 0.55rem;
+    border: 0;
+    color: var(--text);
+    background: transparent;
+    text-align: left;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .suggestion-list button.active,
+  .suggestion-list button:hover {
+    color: var(--accent-hot);
+    background: var(--surface-sunken);
+  }
 </style>

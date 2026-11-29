@@ -60,11 +60,11 @@ Multi-roaster retailers to try include Eight Ounce Coffee, Coffee Circle, Coffee
 
 Themes are selected from the menu in the top-right corner and the preference is remembered by the browser.
 
-| Theme | Character | Status |
-| --- | --- | --- |
-| **Difonzo** | Warm espresso and amber | Default |
-| **Paolo** | Electric green and dark green | Ready |
-| **Lorenzo** | Deep violet and lilac | Ready |
+| Theme       | Character                     | Status  |
+| ----------- | ----------------------------- | ------- |
+| **Difonzo** | Warm espresso and amber       | Default |
+| **Paolo**   | Electric green and dark green | Ready   |
+| **Lorenzo** | Deep violet and lilac         | Ready   |
 
 To change the default theme in the repository, edit `siteConfig` in `src/lib/theme.ts`:
 

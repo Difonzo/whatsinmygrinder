@@ -54,9 +54,11 @@ export function detectProcess(text: string): string | null {
 
 export function detectCountry(text: string): string | null {
   const haystack = text.toLowerCase();
-  return COUNTRY_ALIASES.find(([, aliases]) =>
-    aliases.some((alias) => new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(haystack))
-  )?.[0] ?? null;
+  return (
+    COUNTRY_ALIASES.find(([, aliases]) =>
+      aliases.some((alias) => new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(haystack))
+    )?.[0] ?? null
+  );
 }
 
 export function normalizeProcess(value: string): string | null {
@@ -97,8 +99,14 @@ export function splitNotes(value: string): string[] {
 }
 
 export function parseNotes(fields: Record<string, string>, tags: string[], description: string | null): string[] {
-  const fromFields = fields['flavour profile'] || fields['flavor profile'] || fields['tasting notes'] ||
-    fields['flavour notes'] || fields['flavor notes'] || fields['note di degustazione'] || fields['gusto'];
+  const fromFields =
+    fields['flavour profile'] ||
+    fields['flavor profile'] ||
+    fields['tasting notes'] ||
+    fields['flavour notes'] ||
+    fields['flavor notes'] ||
+    fields['note di degustazione'] ||
+    fields['gusto'];
   if (fromFields) return splitNotes(fromFields);
 
   const tagged = tags
@@ -106,7 +114,9 @@ export function parseNotes(fields: Record<string, string>, tags: string[], descr
     .filter(Boolean);
   if (tagged.length) return splitNotes(tagged.join(', '));
 
-  const match = description?.match(/(?:tasting notes?|flavour notes?|flavor notes?|note di degustazione|flavour profile|flavor profile)\s*[:\-–]\s*([^\n.]{3,220})/i);
+  const match = description?.match(
+    /(?:tasting notes?|flavour notes?|flavor notes?|note di degustazione|flavour profile|flavor profile)\s*[:\-–]\s*([^\n.]{3,220})/i
+  );
   return match ? splitNotes(match[1]) : [];
 }
 
@@ -136,10 +146,16 @@ export function cleanProductName(value: string, country: string | null, brand: s
     .replace(/\s*[-–—|]\s*(?:filter|espresso|omni)\s*$/i, '')
     .trim();
   if (brand && name.toLowerCase().startsWith(brand.toLowerCase())) {
-    name = name.slice(brand.length).replace(/^[\s|:–—-]+/, '').trim();
+    name = name
+      .slice(brand.length)
+      .replace(/^[\s|:–—-]+/, '')
+      .trim();
   }
   if (country && name.toLowerCase().startsWith(country.toLowerCase())) {
-    name = name.slice(country.length).replace(/^[\s|:–—-]+/, '').trim();
+    name = name
+      .slice(country.length)
+      .replace(/^[\s|:–—-]+/, '')
+      .trim();
   }
   if (name && name === name.toUpperCase()) {
     name = name.toLowerCase().replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());

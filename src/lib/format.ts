@@ -1,5 +1,10 @@
 export function splitOrigins(origin: string | null): string[] {
-  return origin ? origin.split(',').map((part) => part.trim()).filter(Boolean) : [];
+  return origin
+    ? origin
+        .split(',')
+        .map((part) => part.trim())
+        .filter(Boolean)
+    : [];
 }
 
 export function dateLabel(date: string | null): string {

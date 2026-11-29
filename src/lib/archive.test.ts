@@ -90,6 +90,10 @@ describe('filterCoffees', () => {
 
   it('sorts by rating and by name', () => {
     expect(filterCoffees(items, { ...emptyFilters, sort: 'rating' }).map((item) => item.slug)).toEqual(['colombia', 'lower', 'ethiopia']);
-    expect(filterCoffees(items, { ...emptyFilters, sort: 'name' }).map((item) => item.name)).toEqual(['Colombia Huila', 'Ethiopia Guji', 'Lower']);
+    expect(filterCoffees(items, { ...emptyFilters, sort: 'name' }).map((item) => item.name)).toEqual([
+      'Colombia Huila',
+      'Ethiopia Guji',
+      'Lower'
+    ]);
   });
 });

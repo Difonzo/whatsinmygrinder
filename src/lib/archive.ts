@@ -1,11 +1,9 @@
 import type { Coffee } from './types';
 import { splitOrigins } from './format';
 
-export const filterKeys = [
-  'search', 'origin', 'roastery', 'brewMethod', 'roast', 'process', 'decaf', 'rating', 'sort'
-] as const;
+export const filterKeys = ['search', 'origin', 'roastery', 'brewMethod', 'roast', 'process', 'decaf', 'rating', 'sort'] as const;
 
-export type FilterKey = typeof filterKeys[number];
+export type FilterKey = (typeof filterKeys)[number];
 export type ArchiveFilters = Record<FilterKey, string>;
 
 export const emptyFilters: ArchiveFilters = {
@@ -29,9 +27,7 @@ const allowedValues: Partial<Record<FilterKey, readonly string[]>> = {
 };
 
 export function readFilters(params: URLSearchParams): ArchiveFilters {
-  const filters = Object.fromEntries(
-    filterKeys.map((key) => [key, params.get(key) ?? ''])
-  ) as ArchiveFilters;
+  const filters = Object.fromEntries(filterKeys.map((key) => [key, params.get(key) ?? ''])) as ArchiveFilters;
   for (const key of filterKeys) {
     const options = allowedValues[key];
     if (options && !options.includes(filters[key])) {
@@ -71,24 +67,38 @@ export function filterCoffees(items: Coffee[], filters: ArchiveFilters): Coffee[
   const methods = filters.brewMethod.split(',').filter(Boolean);
   const byName = (a: Coffee, b: Coffee) => (a.name ?? '').localeCompare(b.name ?? '');
 
-  return items.filter((coffee) => {
-    const haystack = [
-      coffee.name, coffee.description, coffee.roastery, coffee.origin, coffee.region,
-      coffee.variety, coffee.process, coffee.packageNotes.join(' '), coffee.myNotes
-    ].filter(Boolean).join(' ').toLocaleLowerCase('en');
+  return items
+    .filter((coffee) => {
+      const haystack = [
+        coffee.name,
+        coffee.description,
+        coffee.roastery,
+        coffee.origin,
+        coffee.region,
+        coffee.variety,
+        coffee.process,
+        coffee.packageNotes.join(' '),
+        coffee.myNotes
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLocaleLowerCase('en');
 
-    return (!search || haystack.includes(search)) &&
-      (!filters.origin || splitOrigins(coffee.origin).some((origin) => sameText(origin, filters.origin))) &&
-      (!filters.roastery || sameText(coffee.roastery, filters.roastery)) &&
-      (!methods.length || methods.includes(coffee.brewMethod ?? '')) &&
-      (!filters.roast || coffee.roast === filters.roast) &&
-      (!filters.process || sameText(coffee.process, filters.process)) &&
-      (!filters.decaf || coffee.decaf === (filters.decaf === 'yes')) &&
-      (!filters.rating || (filters.rating === 'rated' ? coffee.rating !== null : coffee.rating === null));
-  }).sort((a, b) => {
-    if (filters.sort === 'rating') return (b.rating ?? -1) - (a.rating ?? -1) || byName(a, b);
-    if (filters.sort === 'name') return byName(a, b);
-    if (filters.sort === 'roastery') return (a.roastery ?? '').localeCompare(b.roastery ?? '') || byName(a, b);
-    return (b.firstTasted ?? '').localeCompare(a.firstTasted ?? '') || byName(a, b);
-  });
+      return (
+        (!search || haystack.includes(search)) &&
+        (!filters.origin || splitOrigins(coffee.origin).some((origin) => sameText(origin, filters.origin))) &&
+        (!filters.roastery || sameText(coffee.roastery, filters.roastery)) &&
+        (!methods.length || methods.includes(coffee.brewMethod ?? '')) &&
+        (!filters.roast || coffee.roast === filters.roast) &&
+        (!filters.process || sameText(coffee.process, filters.process)) &&
+        (!filters.decaf || coffee.decaf === (filters.decaf === 'yes')) &&
+        (!filters.rating || (filters.rating === 'rated' ? coffee.rating !== null : coffee.rating === null))
+      );
+    })
+    .sort((a, b) => {
+      if (filters.sort === 'rating') return (b.rating ?? -1) - (a.rating ?? -1) || byName(a, b);
+      if (filters.sort === 'name') return byName(a, b);
+      if (filters.sort === 'roastery') return (a.roastery ?? '').localeCompare(b.roastery ?? '') || byName(a, b);
+      return (b.firstTasted ?? '').localeCompare(a.firstTasted ?? '') || byName(a, b);
+    });
 }

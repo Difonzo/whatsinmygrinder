@@ -7,7 +7,11 @@ import { ImportError } from './errors';
 
 export async function importProductFromUrl(input: string): Promise<CoffeeData> {
   let parsed: URL;
-  try { parsed = new URL(input); } catch { throw new ImportError('Enter a valid URL.'); }
+  try {
+    parsed = new URL(input);
+  } catch {
+    throw new ImportError('Enter a valid URL.');
+  }
   const page = await fetchExternal(parsed);
   const html = page.text;
   if (!/<html|<body|<!doctype|<h1/i.test(html)) {

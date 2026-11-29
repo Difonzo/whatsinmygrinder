@@ -18,9 +18,30 @@
   </button>
   <div class="header-actions">
     <nav aria-label="Main navigation">
-      <button type="button" class:active={active === 'home'} aria-current={active === 'home' ? 'page' : undefined} onclick={() => navigate('home')}>Ranking</button>
-      <button type="button" class:active={active === 'archive'} aria-current={active === 'archive' ? 'page' : undefined} onclick={() => navigate('archive')}>Archive</button>
-      {#if dev}<button type="button" class:active={active === 'editor'} aria-current={active === 'editor' ? 'page' : undefined} onclick={() => navigate('editor')}>Editor <span class="dev-dot" aria-hidden="true"></span></button>{/if}
+      <button
+        type="button"
+        class:active={active === 'home'}
+        aria-current={active === 'home' ? 'page' : undefined}
+        onclick={() => navigate('home')}
+      >
+        Ranking
+      </button>
+      <button
+        type="button"
+        class:active={active === 'archive'}
+        aria-current={active === 'archive' ? 'page' : undefined}
+        onclick={() => navigate('archive')}
+      >
+        Archive
+      </button>
+      {#if dev}<button
+          type="button"
+          class:active={active === 'editor'}
+          aria-current={active === 'editor' ? 'page' : undefined}
+          onclick={() => navigate('editor')}
+        >
+          Editor <span class="dev-dot" aria-hidden="true"></span>
+        </button>{/if}
     </nav>
     <select class="theme-select" aria-label="Theme" title="Theme" value={$theme.palette} onchange={changePalette}>
       {#each palettes as item (item.id)}<option value={item.id}>{item.label}</option>{/each}
@@ -31,6 +52,8 @@
       aria-label={$theme.mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       title={$theme.mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       onclick={toggleTheme}
-    ><span aria-hidden="true">{$theme.mode === 'dark' ? '☼' : '☾'}</span></button>
+    >
+      <span aria-hidden="true">{$theme.mode === 'dark' ? '☼' : '☾'}</span>
+    </button>
   </div>
 </header>

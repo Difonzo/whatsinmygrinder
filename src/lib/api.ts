@@ -15,9 +15,10 @@ export async function requestJson<T>(url: string, init: RequestInit, timeoutMs =
       body = null;
     }
     if (!response.ok) {
-      const message = body && typeof body === 'object' && typeof (body as ErrorBody).error === 'string'
-        ? (body as ErrorBody).error as string
-        : `Request failed (${response.status}).`;
+      const message =
+        body && typeof body === 'object' && typeof (body as ErrorBody).error === 'string'
+          ? ((body as ErrorBody).error as string)
+          : `Request failed (${response.status}).`;
       throw new Error(message);
     }
     if (body === null) throw new Error('The server returned an invalid response.');

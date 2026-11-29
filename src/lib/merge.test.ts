@@ -12,10 +12,18 @@ describe('mergeImportedCoffee', () => {
       rating: 4.5,
       myNotes: 'Balanced and sweet.',
       firstTasted: '2026-01-01',
-      brews: [{
-        date: '2026-01-01', method: 'V60', doseG: 15, yieldG: 250,
-        timeS: 150, tempC: 94, grind: 'medium', notes: 'good'
-      }],
+      brews: [
+        {
+          date: '2026-01-01',
+          method: 'V60',
+          doseG: 15,
+          yieldG: 250,
+          timeS: 150,
+          tempC: 94,
+          grind: 'medium',
+          notes: 'good'
+        }
+      ],
       price: 10,
       link: 'https://shop.example/old'
     });

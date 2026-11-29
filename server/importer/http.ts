@@ -15,7 +15,11 @@ export function isPrivateAddress(address: string): boolean {
   const version = isIP(address);
   if (version === 4) {
     const [a, b, c] = address.split('.').map(Number);
-    return a === 0 || a === 10 || a === 127 || a >= 224 ||
+    return (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      a >= 224 ||
       (a === 169 && b === 254) ||
       (a === 172 && b >= 16 && b <= 31) ||
       (a === 192 && b === 168) ||
@@ -24,14 +28,24 @@ export function isPrivateAddress(address: string): boolean {
       (a === 192 && b === 0 && c === 0) ||
       (a === 192 && b === 0 && c === 2) ||
       (a === 198 && b === 51 && c === 100) ||
-      (a === 203 && b === 0 && c === 113);
+      (a === 203 && b === 0 && c === 113)
+    );
   }
   if (version === 6) {
     const value = address.toLowerCase();
-    return value === '::' || value === '::1' || value.startsWith('fc') ||
-      value.startsWith('fd') || value.startsWith('fe8') || value.startsWith('fe9') ||
-      value.startsWith('fea') || value.startsWith('feb') || value.startsWith('ff') ||
-      value.startsWith('2001:db8') || value.startsWith('::ffff:');
+    return (
+      value === '::' ||
+      value === '::1' ||
+      value.startsWith('fc') ||
+      value.startsWith('fd') ||
+      value.startsWith('fe8') ||
+      value.startsWith('fe9') ||
+      value.startsWith('fea') ||
+      value.startsWith('feb') ||
+      value.startsWith('ff') ||
+      value.startsWith('2001:db8') ||
+      value.startsWith('::ffff:')
+    );
   }
   return false;
 }
@@ -41,8 +55,16 @@ export function isPrivateAddress(address: string): boolean {
 export async function assertPublicUrl(url: URL) {
   if (url.protocol !== 'https:') throw new ImportError('Only HTTPS URLs are supported.');
   const host = stripBrackets(url.hostname).toLowerCase();
-  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') ||
-    host.endsWith('.internal') || host.endsWith('.home') || host.endsWith('.lan') || host.endsWith('.test')) {
+  if (
+    !host ||
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.home') ||
+    host.endsWith('.lan') ||
+    host.endsWith('.test')
+  ) {
     throw new ImportError('This address is not public.');
   }
   if (isIP(host)) {
