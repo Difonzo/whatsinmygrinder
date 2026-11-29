@@ -1,16 +1,79 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount, tick } from 'svelte';
   import type { Coffee } from '../lib/types';
-  import { dateLabel, display, titleCase } from '../lib/coffees';
+  import { dateLabel, display, durationLabel, titleCase } from '../lib/coffees';
   import StarRating from './StarRating.svelte';
   export let coffee: Coffee;
   export let dev = false;
   const dispatch = createEventDispatcher<{ close: void; edit: Coffee }>();
+  let dialog: HTMLElement;
+  let previousFocus: HTMLElement | null = null;
+
+  onMount(() => {
+    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const previous = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width
+    };
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+    dialog?.focus();
+    return () => {
+      body.style.overflow = previous.overflow;
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.width = previous.width;
+      window.scrollTo(0, scrollY);
+      const target = previousFocus;
+      tick().then(() => target?.focus());
+    };
+  });
+
+  function focusableElements(): HTMLElement[] {
+    if (!dialog) return [];
+    return Array.from(dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter((element) => element.offsetParent !== null);
+  }
+
+  function trapFocus(event: KeyboardEvent) {
+    if (event.key !== 'Tab') return;
+    const elements = focusableElements();
+    if (!elements.length) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 </script>
 
 <svelte:window on:keydown={(event) => event.key === 'Escape' && dispatch('close')} />
 <div class="modal-backdrop" role="presentation" on:click={(event) => event.target === event.currentTarget && dispatch('close')}>
-  <div class="coffee-modal" role="dialog" aria-modal="true" aria-labelledby="coffee-title" tabindex="-1">
+  <div
+    class="coffee-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="coffee-title"
+    tabindex="-1"
+    bind:this={dialog}
+    on:keydown={trapFocus}
+  >
     <button class="modal-close" aria-label="Close details" on:click={() => dispatch('close')}>×</button>
     <div class="modal-head">
       <p class="eyebrow">{coffee.roastery ?? 'ROASTERY NOT SPECIFIED'}{#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}</p>
@@ -28,21 +91,23 @@
       <div><span>Tasted on</span><strong>{dateLabel(coffee.firstTasted)}</strong></div>
     </div>
     {#if coffee.description}
-      <section class="modal-section"><p class="eyebrow">DESCRIPTION</p><p class="my-notes">{coffee.description}</p></section>
+      <section class="modal-section"><h3 class="eyebrow">DESCRIPTION</h3><p class="my-notes">{coffee.description}</p></section>
     {/if}
     {#if coffee.packageNotes.length}
-      <section class="modal-section"><p class="eyebrow">PACKAGE NOTES</p><div class="note-chips">{#each coffee.packageNotes as note}<span>{note}</span>{/each}</div></section>
+      <section class="modal-section"><h3 class="eyebrow">PACKAGE NOTES</h3><div class="note-chips">{#each coffee.packageNotes as note, index (index)}<span>{note}</span>{/each}</div></section>
     {/if}
     {#if coffee.myNotes}
-      <section class="modal-section"><p class="eyebrow">MY NOTES</p><p class="my-notes">{coffee.myNotes}</p></section>
+      <section class="modal-section"><h3 class="eyebrow">MY NOTES</h3><p class="my-notes">{coffee.myNotes}</p></section>
     {/if}
     {#if coffee.brews.length}
-      <section class="modal-section"><p class="eyebrow">BREWS</p><div class="brew-table-wrap"><table><thead><tr><th>Date</th><th>Method</th><th>Dose</th><th>Yield</th><th>Time</th><th>Temp.</th><th>Grind</th><th>Notes</th></tr></thead><tbody>
-        {#each coffee.brews as brew}<tr><td>{dateLabel(brew.date)}</td><td>{display(brew.method)}</td><td>{brew.doseG ? `${brew.doseG} g` : '—'}</td><td>{brew.yieldG ? `${brew.yieldG} g` : '—'}</td><td>{brew.timeS ? `${brew.timeS}s` : '—'}</td><td>{brew.tempC ? `${brew.tempC}°C` : '—'}</td><td>{display(brew.grind)}</td><td>{display(brew.notes)}</td></tr>{/each}
+      <section class="modal-section"><h3 class="eyebrow">BREWS</h3><div class="brew-table-wrap"><table>
+        <caption class="visually-hidden">Brews for {coffee.name ?? 'this coffee'}</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Method</th><th scope="col">Dose</th><th scope="col">Yield</th><th scope="col">Time</th><th scope="col">Temp.</th><th scope="col">Grind</th><th scope="col">Notes</th></tr></thead><tbody>
+        {#each coffee.brews as brew, index (index)}<tr><td><time datetime={brew.date ?? undefined}>{dateLabel(brew.date)}</time></td><td>{display(brew.method)}</td><td>{brew.doseG ? `${brew.doseG} g` : '—'}</td><td>{brew.yieldG ? `${brew.yieldG} g` : '—'}</td><td>{durationLabel(brew.timeS)}</td><td>{brew.tempC ? `${brew.tempC}°C` : '—'}</td><td>{display(brew.grind)}</td><td>{display(brew.notes)}</td></tr>{/each}
       </tbody></table></div></section>
     {/if}
     <footer class="modal-footer">
-      {#if coffee.link}<a class="button-link" href={coffee.link} target="_blank" rel="noopener noreferrer">View shop page ↗</a>{/if}
+      {#if coffee.link}<a class="button-link" href={coffee.link} target="_blank" rel="noopener noreferrer">View shop page <span aria-hidden="true">↗</span></a>{/if}
       {#if dev}<button class="button-primary" on:click={() => dispatch('edit', coffee)}>Edit in Editor</button>{/if}
     </footer>
   </div>

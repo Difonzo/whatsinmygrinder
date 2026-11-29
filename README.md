@@ -64,7 +64,7 @@ Themes are selected from the menu in the top-right corner and the preference is 
 | --- | --- | --- |
 | **Difonzo** | Warm espresso and amber | Default |
 | **Paolo** | Electric green and dark green | Ready |
-| **Lorenzo** | Colour to be defined | Temporarily uses Difonzo |
+| **Lorenzo** | Deep violet and lilac | Ready |
 
 To change the default theme in the repository, edit `siteConfig` in `src/lib/theme.ts`:
 
@@ -84,7 +84,7 @@ Records are stored in `data/coffees/*.json`. The filename is the coffee slug, an
 - `description` — general coffee description, editable from the Editor.
 - `myNotes` — personal tasting notes.
 - `packageNotes` — aromatic notes from the packaging.
-- `price` — kept in the archive but **not shown on the public site**.
+- `price` — purchase price, kept as a personal reference.
 
 The local Editor writes directly to the data folder: review changes with Git before committing them.
 

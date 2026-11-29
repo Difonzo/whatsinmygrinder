@@ -1,5 +1,12 @@
+import { writable } from 'svelte/store';
+
 export type PaletteId = 'difonzo' | 'paolo' | 'lorenzo';
 export type ColorMode = 'dark' | 'light';
+
+export interface Theme {
+  palette: PaletteId;
+  mode: ColorMode;
+}
 
 export const palettes: { id: PaletteId; label: string }[] = [
   { id: 'difonzo', label: 'Difonzo' },
@@ -23,7 +30,7 @@ function isMode(value: string | null): value is ColorMode {
   return value === 'dark' || value === 'light';
 }
 
-export function readTheme(): { palette: PaletteId; mode: ColorMode } {
+export function readTheme(): Theme {
   try {
     const palette = localStorage.getItem(PALETTE_KEY);
     const mode = localStorage.getItem(MODE_KEY);
@@ -36,13 +43,22 @@ export function readTheme(): { palette: PaletteId; mode: ColorMode } {
   }
 }
 
-export function applyTheme(palette: PaletteId, mode: ColorMode) {
-  document.documentElement.dataset.palette = palette;
-  document.documentElement.dataset.theme = mode;
+export const theme = writable<Theme>(readTheme());
+
+export function applyTheme(value: Theme) {
+  document.documentElement.dataset.palette = value.palette;
+  document.documentElement.dataset.theme = value.mode;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) {
+    const surface = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+    if (surface) meta.content = surface;
+  }
 }
 
 export function saveTheme(palette: PaletteId, mode: ColorMode) {
-  applyTheme(palette, mode);
+  const next = { palette, mode };
+  theme.set(next);
+  applyTheme(next);
   try {
     localStorage.setItem(PALETTE_KEY, palette);
     localStorage.setItem(MODE_KEY, mode);
@@ -52,6 +68,16 @@ export function saveTheme(palette: PaletteId, mode: ColorMode) {
 }
 
 export function initializeTheme() {
-  const theme = readTheme();
-  applyTheme(theme.palette, theme.mode);
+  const current = readTheme();
+  theme.set(current);
+  applyTheme(current);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key !== PALETTE_KEY && event.key !== MODE_KEY) return;
+    const current = readTheme();
+    theme.set(current);
+    applyTheme(current);
+  });
 }

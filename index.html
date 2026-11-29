@@ -7,6 +7,21 @@
     <meta name="description" content="A personal journal of specialty coffees tasted." />
     <title>whatsinmygrinder — coffee journal</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Keep the first paint in sync with the saved theme (defaults mirror src/lib/theme.ts).
+      (() => {
+        try {
+          const palettes = ['difonzo', 'paolo', 'lorenzo'];
+          const palette = localStorage.getItem('wimg-palette');
+          const mode = localStorage.getItem('wimg-theme');
+          document.documentElement.dataset.palette = palettes.includes(palette) ? palette : 'difonzo';
+          document.documentElement.dataset.theme = mode === 'light' ? 'light' : 'dark';
+        } catch {
+          document.documentElement.dataset.palette = 'difonzo';
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

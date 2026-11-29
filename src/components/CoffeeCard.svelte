@@ -1,18 +1,16 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
   import type { Coffee } from '../lib/types';
   import { dateLabel, splitOrigins } from '../lib/coffees';
   import StarRating from './StarRating.svelte';
   export let coffee: Coffee;
-  const dispatch = createEventDispatcher<{ open: Coffee }>();
 </script>
 
-<button class="coffee-card" on:click={() => dispatch('open', coffee)} aria-label={`Open ${coffee.name ?? 'coffee'}`}>
+<article class="coffee-card">
   <div class="card-top">
     <span class="roastery">{coffee.roastery ?? 'Unknown roaster'}</span>
     {#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}
   </div>
-  <h3>{coffee.name ?? 'Unnamed coffee'}</h3>
+  <h3><a class="card-link" href={`#coffee/${coffee.slug}`}>{coffee.name ?? 'Unnamed coffee'}</a></h3>
   <p class="origin">{splitOrigins(coffee.origin).join(' · ') || 'Origin not specified'}{#if coffee.region}<span> / {coffee.region}</span>{/if}</p>
   <div class="badges">
     {#if coffee.brewMethod}<span class="badge">{coffee.brewMethod}</span>{/if}
@@ -21,19 +19,22 @@
   </div>
   <div class="card-bottom">
     <StarRating rating={coffee.rating} compact />
-    <time>{dateLabel(coffee.firstTasted)}</time>
+    <time datetime={coffee.firstTasted ?? undefined}>{dateLabel(coffee.firstTasted)}</time>
   </div>
   {#if coffee.packageNotes.length}
-    <div class="notes">{#each coffee.packageNotes.slice(0, 4) as note}<span>{note}</span>{/each}</div>
+    <div class="notes">{#each coffee.packageNotes.slice(0, 4) as note, index (index)}<span>{note}</span>{/each}</div>
   {/if}
-</button>
+</article>
 
 <style>
-  .coffee-card { display: flex; flex-direction: column; min-height: 218px; width: 100%; padding: 1.15rem; text-align: left; color: var(--text); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; transition: border-color .15s, background .15s; }
-  .coffee-card:hover, .coffee-card:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--surface-raised) 90%, var(--accent)); outline: none; }
+  .coffee-card { position: relative; display: flex; flex-direction: column; min-height: 218px; width: 100%; padding: 1.15rem; text-align: left; color: var(--text); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 3px; transition: border-color .15s, background .15s; }
+  .coffee-card:hover, .coffee-card:focus-within { border-color: var(--accent); background: color-mix(in srgb, var(--surface-raised) 90%, var(--accent)); }
   .card-top, .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
   .roastery { color: var(--accent-hot); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   h3 { margin: .45rem 0 .15rem; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 500; }
+  .card-link { color: inherit; text-decoration: none; }
+  .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 3px; }
+  .card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .origin { margin: 0; color: var(--text-dim); font-size: .86rem; }
   .origin span { color: var(--text-dim); }
   .badges { display: flex; flex-wrap: wrap; gap: .35rem; margin: .85rem 0; }
