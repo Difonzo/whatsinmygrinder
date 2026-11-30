@@ -9,7 +9,11 @@
   "process": "washed",
   "roast": null,
   "brewMethod": "filter",
-  "packageNotes": [],
+  "packageNotes": [
+    "Lychee",
+    "Chocolate",
+    "Plum"
+  ],
   "myNotes": null,
   "rating": 3,
   "decaf": false,

@@ -5,11 +5,15 @@
   "producer": "Villa Corzo",
   "origin": "Mexico",
   "region": "Chiapas",
-  "variety": "Caturra, Costarica 95, Oro Azteca, Catimor, Pluma Hidalgo, Marsellesa",
+  "variety": "Caturra, Costa Rica 95, Oro Azteca, Catimor, Pluma Hidalgo, Marsellesa",
   "process": "washed",
   "roast": null,
   "brewMethod": "filter",
-  "packageNotes": [],
+  "packageNotes": [
+    "Chocolate",
+    "Hazelnut",
+    "Malt"
+  ],
   "myNotes": null,
   "rating": 2,
   "decaf": false,

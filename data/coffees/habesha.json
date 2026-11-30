@@ -9,7 +9,11 @@
   "process": "washed",
   "roast": null,
   "brewMethod": "filter",
-  "packageNotes": [],
+  "packageNotes": [
+    "Caramel",
+    "Candied citrus",
+    "Peach"
+  ],
   "myNotes": null,
   "rating": 4,
   "decaf": false,
