@@ -64,7 +64,7 @@ Themes are selected from the menu in the top-right corner and the preference is 
 | ----------- | ----------------------------- | ------- |
 | **Difonzo** | Warm espresso and amber       | Default |
 | **Paolo**   | Electric green and dark green | Ready   |
-| **Lorenzo** | Deep violet and lilac         | Ready   |
+| **Lorenzo** | Deep red and saffron          | Ready   |
 
 To change the default theme in the repository, edit `siteConfig` in `src/lib/theme.ts`:
 
