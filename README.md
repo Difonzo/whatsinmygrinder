@@ -96,6 +96,15 @@ npm run build
 
 Static assets are generated in `dist/`. The repository includes a GitHub Actions workflow to publish `dist/` to GitHub Pages on every push to `main`. To enable it, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
 
+## Tests
+
+```bash
+npm test        # unit tests (Vitest)
+npm run test:e2e # browser tests (Playwright)
+```
+
+The browser suite starts Vite on port `4173`, mocks every `/__local/**` request, and never writes to `data/`. Install the browser once with `npx playwright install chromium`. `npm run test:e2e:ui` opens the interactive runner.
+
 ## Stack
 
 Vite · Svelte 5 · TypeScript

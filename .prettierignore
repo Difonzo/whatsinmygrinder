@@ -4,3 +4,6 @@ package-lock.json
 data
 docs/screenshots
 *.svg
+playwright-report
+test-results
+blob-report
