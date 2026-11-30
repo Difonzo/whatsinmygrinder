@@ -82,6 +82,7 @@ Palettes are defined in `src/app.css` through the `data-palette` and `data-theme
 Records are stored in `data/coffees/*.json`. The filename is the coffee slug, and the JSON files are the only data source.
 
 - `description` — general coffee description, editable from the Editor.
+- `producer` — agricultural producer, farm or washing station, when known.
 - `myNotes` — personal tasting notes.
 - `packageNotes` — aromatic notes from the packaging.
 - `price` — purchase price, kept as a personal reference.

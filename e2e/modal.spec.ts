@@ -96,4 +96,22 @@ test.describe('coffee modal', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
   });
+
+  test('renders the agricultural producer from the card in the details', async ({ page }) => {
+    await page.goto('/');
+    const card = page
+      .getByRole('article')
+      .filter({ has: page.locator('.producer') })
+      .first();
+    await expect(card).toBeVisible();
+    const producer = await card.locator('.producer').evaluate((element) => (element.textContent ?? '').replace(/^Producer\s+/, '').trim());
+    const name = (await card.getByRole('link').innerText()).trim();
+
+    await card.getByRole('link').click();
+
+    const dialog = page.getByRole('dialog', { name });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Producer', { exact: true })).toBeVisible();
+    await expect(dialog.getByText(producer, { exact: true })).toBeVisible();
+  });
 });

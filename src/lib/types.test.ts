@@ -16,6 +16,8 @@ describe('normalizeCoffeeData', () => {
     const data = normalizeCoffeeData({
       name: '  Kieni  ',
       description: 'Line one\nLine two',
+      roastery: '  Coffee Collective  ',
+      producer: '  Kieni cooperative  ',
       rating: '4.5',
       price: -2,
       weightG: '250',
@@ -27,6 +29,8 @@ describe('normalizeCoffeeData', () => {
     });
     expect(data.name).toBe('Kieni');
     expect(data.description).toBe('Line one\nLine two');
+    expect(data.roastery).toBe('Coffee Collective');
+    expect(data.producer).toBe('Kieni cooperative');
     expect(data.rating).toBe(4.5);
     expect(data.price).toBeNull();
     expect(data.weightG).toBe(250);

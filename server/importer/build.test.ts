@@ -17,6 +17,7 @@ describe('buildCoffeeData', () => {
     origin: 'Colombia',
     region: 'Huila',
     variety: 'Caturra',
+    producer: 'Finca Tamana',
     'tasting notes': 'Chocolate, citrus'
   };
   const shopify: ShopifyProduct = {
@@ -31,6 +32,7 @@ describe('buildCoffeeData', () => {
     const coffee = buildCoffeeData(html, 'https://shop.example/products/huila', meta, jsonLd, fields, shopify);
     expect(coffee.name).toBe('Huila');
     expect(coffee.roastery).toBe('ACME');
+    expect(coffee.producer).toBe('Finca Tamana');
     expect(coffee.origin).toBe('Colombia');
     expect(coffee.region).toBe('Huila');
     expect(coffee.variety).toBe('Caturra');
@@ -57,5 +59,6 @@ describe('buildCoffeeData', () => {
     expect(coffee.weightG).toBe(250);
     expect(coffee.price).toBe(14.5);
     expect(coffee.description).toBeNull();
+    expect(coffee.producer).toBe('Finca Tamana');
   });
 });

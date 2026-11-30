@@ -73,6 +73,7 @@ export function filterCoffees(items: Coffee[], filters: ArchiveFilters): Coffee[
         coffee.name,
         coffee.description,
         coffee.roastery,
+        coffee.producer,
         coffee.origin,
         coffee.region,
         coffee.variety,

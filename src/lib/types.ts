@@ -13,6 +13,7 @@ export interface CoffeeData {
   name: string | null;
   description: string | null;
   roastery: string | null;
+  producer: string | null;
   origin: string | null;
   region: string | null;
   variety: string | null;
@@ -38,6 +39,7 @@ export const coffeeKeys: (keyof CoffeeData)[] = [
   'name',
   'description',
   'roastery',
+  'producer',
   'origin',
   'region',
   'variety',
@@ -63,6 +65,7 @@ export function emptyCoffee(): CoffeeData {
     name: null,
     description: null,
     roastery: null,
+    producer: null,
     origin: null,
     region: null,
     variety: null,
@@ -162,6 +165,7 @@ export function normalizeCoffeeData(value: unknown): CoffeeData {
     name: asText(source.name),
     description: asText(source.description),
     roastery: asText(source.roastery),
+    producer: asText(source.producer),
     origin: asText(source.origin),
     region: asText(source.region),
     variety: asText(source.variety),

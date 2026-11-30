@@ -14,6 +14,7 @@
   <p class="origin">
     {splitOrigins(coffee.origin).join(' · ') || 'Origin not specified'}{coffee.region ? ` / ${coffee.region}` : ''}
   </p>
+  {#if coffee.producer}<p class="producer"><span>Producer</span> {coffee.producer}</p>{/if}
   <div class="badges">
     {#if coffee.brewMethod}<span class="badge">{coffee.brewMethod}</span>{/if}
     {#if coffee.roast}<span class="badge">{coffee.roast}</span>{/if}
@@ -90,6 +91,18 @@
     margin: 0;
     color: var(--text-dim);
     font-size: 0.86rem;
+  }
+  .producer {
+    margin: 0.15rem 0 0;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+  .producer span {
+    color: var(--accent-hot);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .badges {
     display: flex;

@@ -31,6 +31,9 @@ test.describe('editor (development only)', () => {
     const reserialised = await json.inputValue();
     expect(JSON.parse(reserialised).roastery).toBe('Typed Roaster');
     expect(reserialised).toContain('\n  "name"');
+
+    await page.getByRole('combobox', { name: 'Producer' }).fill('Test Farm');
+    await expect(json).toHaveValue(/"producer": "Test Farm"/);
   });
 
   test('validates JSON, reflects it in the form and blocks saving invalid JSON', async ({ page }) => {

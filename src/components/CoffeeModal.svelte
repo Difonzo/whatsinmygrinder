@@ -92,6 +92,7 @@
     </div>
     <div class="modal-meta">
       <div><span>Origin</span><strong>{display(coffee.origin)}</strong></div>
+      <div><span>Producer</span><strong>{display(coffee.producer)}</strong></div>
       <div><span>Region</span><strong>{display(coffee.region)}</strong></div>
       <div><span>Variety</span><strong>{display(coffee.variety)}</strong></div>
       <div><span>Process</span><strong>{titleCase(coffee.process)}</strong></div>

@@ -32,6 +32,29 @@ export function buildCoffeeData(
   const brand = clean(
     firstNonEmpty(jsonLd.brand, shopify?.vendor, pick(fields, 'roastery', 'roaster', 'brand', 'torrefazione', 'torrefattore'))
   );
+  const producer = clean(
+    firstNonEmpty(
+      pick(
+        fields,
+        'producer',
+        'producer name',
+        'farmer',
+        'farmer name',
+        'farm',
+        'farm name',
+        'grower',
+        'finca',
+        'produttore',
+        'agricoltore',
+        'azienda agricola'
+      ),
+      tagValue(tags, 'producer_', 'farmer_', 'farm_'),
+      jsonLd.properties.producer,
+      jsonLd.properties['producer name'],
+      jsonLd.properties.farmer,
+      jsonLd.properties.farm
+    )
+  );
   const pageText = clean(html);
   const tagOrigin = tagValue(tags, 'cty_', 'origin_', 'country_', 'ori_country_');
   const originField = pick(
@@ -116,6 +139,7 @@ export function buildCoffeeData(
     name,
     description,
     roastery: brand || null,
+    producer: producer || null,
     origin,
     region,
     variety,

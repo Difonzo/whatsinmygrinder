@@ -30,6 +30,7 @@
     (a, b) => (b.firstTasted ?? '').localeCompare(a.firstTasted ?? '') || (a.name ?? '').localeCompare(b.name ?? '')
   );
   const roasteries = uniqueStrings(coffees.map((coffee) => coffee.roastery));
+  const producers = uniqueStrings(coffees.map((coffee) => coffee.producer));
   const origins = uniqueStrings(coffees.flatMap((coffee) => splitOrigins(coffee.origin)));
   const processes = uniqueStrings(coffees.map((coffee) => coffee.process));
 
@@ -272,6 +273,14 @@
         </label>
         <div class="field">
           <label for="roaster-input">Roaster</label><SuggestionInput id="roaster-input" bind:value={draft.roastery} options={roasteries} />
+        </div>
+        <div class="field">
+          <label for="producer-input">Producer</label><SuggestionInput
+            id="producer-input"
+            bind:value={draft.producer}
+            options={producers}
+            placeholder="Farm or farmer"
+          />
         </div>
         <div class="field">
           <label for="origin-input">Origin</label><SuggestionInput

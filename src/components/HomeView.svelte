@@ -132,7 +132,8 @@
             <span class="rank-number">#{String(index + 1).padStart(2, '0')}</span>
             <div class="rank-name">
               <strong>{coffee.name ?? 'Unnamed coffee'}</strong><span>
-                {coffee.roastery ?? '—'} · {splitOrigins(coffee.origin).join(', ') || 'origin not specified'}
+                {coffee.roastery ?? '—'}{coffee.producer ? ` · ${coffee.producer}` : ''} · {splitOrigins(coffee.origin).join(', ') ||
+                  'origin not specified'}
               </span>
             </div>
             <span class="rank-notes">{coffee.packageNotes.slice(0, 3).join(' · ')}</span>

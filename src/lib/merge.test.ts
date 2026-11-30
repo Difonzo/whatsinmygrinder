@@ -25,7 +25,8 @@ describe('mergeImportedCoffee', () => {
         }
       ],
       price: 10,
-      link: 'https://shop.example/old'
+      link: 'https://shop.example/old',
+      producer: 'Finca Vieja'
     });
     const imported = draft({ origin: 'Colombia', roastery: 'ACME' });
 
@@ -39,10 +40,11 @@ describe('mergeImportedCoffee', () => {
     expect(merged.link).toBe('https://shop.example/old');
     expect(merged.origin).toBe('Colombia');
     expect(merged.roastery).toBe('ACME');
+    expect(merged.producer).toBe('Finca Vieja');
   });
 
   it('keeps existing data when the importer returns empty fields', () => {
-    const existing = draft({ name: 'Old name', packageNotes: ['honey'], decaf: true, weightG: 250 });
+    const existing = draft({ name: 'Old name', packageNotes: ['honey'], decaf: true, weightG: 250, producer: 'Finca Vieja' });
     const imported = draft();
 
     const merged = mergeImportedCoffee(existing, imported);
@@ -51,16 +53,18 @@ describe('mergeImportedCoffee', () => {
     expect(merged.packageNotes).toEqual(['honey']);
     expect(merged.decaf).toBe(true);
     expect(merged.weightG).toBe(250);
+    expect(merged.producer).toBe('Finca Vieja');
   });
 
   it('lets non-empty imported fields win', () => {
-    const existing = draft({ name: 'Old name', packageNotes: ['honey'], decaf: false });
-    const imported = draft({ name: 'New name', packageNotes: ['chocolate', 'citrus'], decaf: true });
+    const existing = draft({ name: 'Old name', packageNotes: ['honey'], decaf: false, producer: 'Finca Vieja' });
+    const imported = draft({ name: 'New name', packageNotes: ['chocolate', 'citrus'], decaf: true, producer: 'Finca Nueva' });
 
     const merged = mergeImportedCoffee(existing, imported);
 
     expect(merged.name).toBe('New name');
     expect(merged.packageNotes).toEqual(['chocolate', 'citrus']);
     expect(merged.decaf).toBe(true);
+    expect(merged.producer).toBe('Finca Nueva');
   });
 });

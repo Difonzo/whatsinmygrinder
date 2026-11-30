@@ -15,6 +15,7 @@ test.describe('home', () => {
 
     // The home page loads the six most recent tastings as cards.
     await expect(page.getByRole('article')).toHaveCount(6);
+    await expect(page.locator('.coffee-card .producer').first()).toBeVisible();
     await expect(page.getByRole('table')).toHaveCount(0);
   });
 

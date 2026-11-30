@@ -10,6 +10,7 @@ const colombia = coffee({
   slug: 'colombia',
   name: 'Colombia Huila',
   roastery: 'Sey Coffee',
+  producer: 'Juan Manchay',
   origin: 'Colombia',
   process: 'washed',
   brewMethod: 'filter',
@@ -83,9 +84,10 @@ describe('filterCoffees', () => {
     expect(filterCoffees(items, { ...emptyFilters, process: 'WASHED' })).toEqual([colombia]);
   });
 
-  it('filters by rating and searches across notes', () => {
+  it('filters by rating and searches across notes and producers', () => {
     expect(filterCoffees(items, { ...emptyFilters, rating: 'unrated' }).map((item) => item.slug)).toEqual(['ethiopia']);
     expect(filterCoffees(items, { ...emptyFilters, search: 'chocolate' }).map((item) => item.slug)).toEqual(['colombia']);
+    expect(filterCoffees(items, { ...emptyFilters, search: '  MANCHAY ' }).map((item) => item.slug)).toEqual(['colombia']);
   });
 
   it('sorts by rating and by name', () => {

@@ -10,6 +10,7 @@ export function mergeImportedCoffee(existing: CoffeeData, imported: CoffeeData):
     name: imported.name ?? existing.name,
     description: imported.description ?? existing.description,
     roastery: imported.roastery ?? existing.roastery,
+    producer: imported.producer ?? existing.producer,
     origin: imported.origin ?? existing.origin,
     region: imported.region ?? existing.region,
     variety: imported.variety ?? existing.variety,
