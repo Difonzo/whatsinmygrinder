@@ -1,0 +1,26 @@
+{
+  "name": "Cosimo",
+  "description": null,
+  "roastery": "Santa Domenica",
+  "producer": "Edwin Noreña",
+  "origin": "Colombia",
+  "region": "Quindío",
+  "variety": "Pink Bourbon",
+  "process": "experimental",
+  "roast": "medium",
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Strawberry",
+    "Vanilla",
+    "Cream",
+    "Rose water"
+  ],
+  "myNotes": null,
+  "rating": 5,
+  "decaf": false,
+  "firstTasted": "2026-11-15",
+  "price": 50,
+  "weightG": 250,
+  "link": "https://www.santadomenica.net/prodotto/cosimo/",
+  "brews": []
+}

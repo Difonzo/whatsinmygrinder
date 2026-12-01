@@ -1,0 +1,26 @@
+{
+  "name": "Bekele Anaerobic",
+  "description": null,
+  "roastery": "Coffee Collective",
+  "producer": "Bekele Karchara",
+  "origin": "Ethiopia",
+  "region": "Sidama",
+  "variety": "74-158 Kurume",
+  "process": "anaerobic natural",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Grapes",
+    "Apple",
+    "Bergamot",
+    "Pineapple"
+  ],
+  "myNotes": null,
+  "rating": 4.5,
+  "decaf": false,
+  "firstTasted": "2025-12-07",
+  "price": null,
+  "weightG": 200,
+  "link": "https://coffeecollective.dk/blogs/stories/2-advent-greeting-from-bekele",
+  "brews": []
+}

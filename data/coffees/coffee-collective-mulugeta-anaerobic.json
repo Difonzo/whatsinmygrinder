@@ -1,0 +1,25 @@
+{
+  "name": "Mulugeta Anaerobic",
+  "description": null,
+  "roastery": "Coffee Collective",
+  "producer": "Degefu Mulugeta Muntasha",
+  "origin": "Ethiopia",
+  "region": "Arbegona, Sidama",
+  "variety": "74-158 Kurume",
+  "process": "anaerobic natural",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Strawberry candy",
+    "Green apple",
+    "Honeydew melon"
+  ],
+  "myNotes": null,
+  "rating": 3,
+  "decaf": false,
+  "firstTasted": "2025-12-14",
+  "price": null,
+  "weightG": 200,
+  "link": "https://coffeecollective.dk/blogs/stories/3-advent-greeting-from-mulugeta",
+  "brews": []
+}

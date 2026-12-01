@@ -1,0 +1,26 @@
+{
+  "name": "Concetta",
+  "description": null,
+  "roastery": "Santa Domenica",
+  "producer": "Fratelli Grajales",
+  "origin": "Colombia",
+  "region": "Quindío",
+  "variety": "Castillo",
+  "process": "natural",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Chocolate",
+    "Cherry",
+    "Pink grapefruit",
+    "Jasmine"
+  ],
+  "myNotes": null,
+  "rating": 4,
+  "decaf": false,
+  "firstTasted": "2026-10-15",
+  "price": null,
+  "weightG": 250,
+  "link": "https://www.santadomenica.net/prodotto/concetta/",
+  "brews": []
+}

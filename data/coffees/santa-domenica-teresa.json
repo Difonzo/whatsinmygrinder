@@ -1,0 +1,26 @@
+{
+  "name": "Teresa",
+  "description": null,
+  "roastery": "Santa Domenica",
+  "producer": "Juan David Puerta",
+  "origin": "Colombia",
+  "region": "Quindío",
+  "variety": "Caturra",
+  "process": "experimental",
+  "roast": null,
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Mango",
+    "Strawberry",
+    "Vanilla cream",
+    "Rose"
+  ],
+  "myNotes": null,
+  "rating": 4,
+  "decaf": false,
+  "firstTasted": "2026-10-15",
+  "price": null,
+  "weightG": 250,
+  "link": "https://www.santadomenica.net/prodotto/teresa/",
+  "brews": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Morales",
+  "description": null,
+  "roastery": "Coffee Collective",
+  "producer": "Morales family",
+  "origin": "Guatemala",
+  "region": "Huehuetenango",
+  "variety": "Gesha",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [],
+  "myNotes": null,
+  "rating": 3,
+  "decaf": false,
+  "firstTasted": "2025-11-30",
+  "price": null,
+  "weightG": 200,
+  "link": "https://coffeecollective.dk/blogs/stories/1-advent-greeting-from-morales",
+  "brews": []
+}

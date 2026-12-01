@@ -1,0 +1,25 @@
+{
+  "name": "Takesi Gesha",
+  "description": null,
+  "roastery": "Coffee Collective",
+  "producer": "Mariana Iturralde",
+  "origin": "Bolivia",
+  "region": "Yanacachi",
+  "variety": "Gesha",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Melon",
+    "Bergamot",
+    "Peach"
+  ],
+  "myNotes": null,
+  "rating": 4.5,
+  "decaf": false,
+  "firstTasted": "2025-12-21",
+  "price": null,
+  "weightG": 120,
+  "link": "https://coffeecollective.dk/blogs/stories/4-advent-greeting-from-mariana",
+  "brews": []
+}
