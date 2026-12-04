@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
+import { siteConfig, type ColorMode, type PaletteId } from './site-config';
 
-export type PaletteId = 'difonzo' | 'paolo' | 'lorenzo';
-export type ColorMode = 'dark' | 'light';
+export type { ColorMode, PaletteId } from './site-config';
 
 export interface Theme {
   palette: PaletteId;
@@ -13,11 +13,6 @@ export const palettes: { id: PaletteId; label: string }[] = [
   { id: 'paolo', label: 'Paolo' },
   { id: 'lorenzo', label: 'Lorenzo' }
 ];
-
-export const siteConfig: { defaultPalette: PaletteId; defaultMode: ColorMode } = {
-  defaultPalette: 'difonzo',
-  defaultMode: 'dark'
-};
 
 const PALETTE_KEY = 'wimg-palette';
 const MODE_KEY = 'wimg-theme';
@@ -35,11 +30,11 @@ export function readTheme(): Theme {
     const palette = localStorage.getItem(PALETTE_KEY);
     const mode = localStorage.getItem(MODE_KEY);
     return {
-      palette: isPalette(palette) ? palette : siteConfig.defaultPalette,
-      mode: isMode(mode) ? mode : siteConfig.defaultMode
+      palette: isPalette(palette) ? palette : siteConfig.theme.defaultPalette,
+      mode: isMode(mode) ? mode : siteConfig.theme.defaultMode
     };
   } catch {
-    return { palette: siteConfig.defaultPalette, mode: siteConfig.defaultMode };
+    return { palette: siteConfig.theme.defaultPalette, mode: siteConfig.theme.defaultMode };
   }
 }
 

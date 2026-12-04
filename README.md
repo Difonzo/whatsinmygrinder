@@ -15,9 +15,10 @@
 
 ## What's inside
 
-- **Ranking** — essential stats, favourite coffees, and recent tastings.
-- **Archive** — search, combinable filters, and sorting.
+- **Ranking** — a “now in the grinder” hero, essential stats, rating distribution, tasting timeline, favourite coffees, and recent tastings.
+- **Archive** — search, combinable filters (including exact rating and tasting month), and sorting.
 - **Coffee details** — description, personal notes, brews, and shop link.
+- **Configurable home** — reorder the ranking, choose the stats, and set the default theme in `data/site.json`.
 - **Themes** — three palettes, each with dark and light variants.
 - **Local editor** — edit JSON and import a product page during development.
 
@@ -56,6 +57,56 @@ The importer only accepts public pages and does not follow internal or private U
 
 Multi-roaster retailers to try include Eight Ounce Coffee, Coffee Circle, Coffeedesk, Bean Bros, Singular Coffee, The Coffeevine, and Trade Coffee. Not every shop exposes the same data, so imports may need manual corrections.
 
+## Site configuration
+
+The home page and the default theme are configured in `data/site.json`:
+
+```json
+{
+  "theme": {
+    "defaultPalette": "difonzo",
+    "defaultMode": "dark"
+  },
+  "home": {
+    "now": null,
+    "stats": {
+      "coffees": true,
+      "roasteries": true,
+      "origins": true,
+      "averageRating": true,
+      "filter": true,
+      "espresso": true,
+      "decaf": true,
+      "lightRoasts": true,
+      "topRoastery": true,
+      "topOrigin": true,
+      "topProcess": true,
+      "topNote": true
+    },
+    "ranking": {
+      "limit": 10,
+      "slugs": []
+    },
+    "recent": {
+      "limit": 6
+    }
+  }
+}
+```
+
+- `theme.defaultPalette` — `difonzo`, `paolo`, or `lorenzo`.
+- `theme.defaultMode` — `dark` or `light`.
+- `home.now` — slug of the coffee shown in the “Now in the grinder” hero. When `null` or not found, the coffee with the most recent tasting date is used.
+- `home.stats` — a map of stat IDs to `true`/`false`. The key order is the display order; only entries set to `true` are shown. An empty object hides the whole stats block.
+- `home.ranking.slugs` — optional manual ranking. When the list is not empty, those coffees are shown in that exact order (the slug is the JSON filename). Unknown slugs are skipped; an empty list keeps the automatic ranking by rating.
+- `home.ranking.limit` and `home.recent.limit` — how many rows/cards to show. Set `0` to hide that section.
+
+Available stat IDs:
+
+`coffees`, `roasteries`, `origins`, `averageRating`, `filter`, `espresso`, `decaf`, `lightRoasts`, `topRoastery`, `topOrigin`, `topProcess`, `topNote`.
+
+The configuration is read at build time. In development it can also be edited from the local Editor, in the **Site settings** section at the bottom of the page, where the “Now in the grinder” coffee has a dedicated select.
+
 ## Themes
 
 Themes are selected from the menu in the top-right corner and the preference is remembered by the browser.
@@ -66,16 +117,7 @@ Themes are selected from the menu in the top-right corner and the preference is 
 | **Paolo**   | Electric green and dark green | Ready   |
 | **Lorenzo** | Deep red and saffron          | Ready   |
 
-To change the default theme in the repository, edit `siteConfig` in `src/lib/theme.ts`:
-
-```ts
-export const siteConfig = {
-  defaultPalette: 'paolo',
-  defaultMode: 'dark'
-};
-```
-
-Palettes are defined in `src/app.css` through the `data-palette` and `data-theme` attributes. If the browser has already saved a choice, it takes precedence over the repository default.
+The defaults come from `data/site.json` (`theme.defaultPalette` and `theme.defaultMode`), and the first paint uses the same values. Palettes are defined in `src/app.css` through the `data-palette` and `data-theme` attributes. If the browser has already saved a choice, it takes precedence over the repository default.
 
 ## Data
 

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import type { Coffee } from '../lib/types';
-  import { dateLabel, display, durationLabel, titleCase } from '../lib/coffees';
+  import { dateLabel, display, durationLabel, splitOrigins, titleCase } from '../lib/coffees';
+  import { archiveHref, type ArchiveFilters } from '../lib/archive';
   import StarRating from './StarRating.svelte';
 
   interface Props {
@@ -9,11 +10,23 @@
     dev?: boolean;
     onclose?: () => void;
     onedit?: (coffee: Coffee) => void;
+    onfilter?: (filters: Partial<ArchiveFilters>) => void;
   }
 
-  let { coffee, dev = false, onclose, onedit }: Props = $props();
+  let { coffee, dev = false, onclose, onedit, onfilter }: Props = $props();
   let dialog = $state<HTMLElement | null>(null);
   let previousFocus: HTMLElement | null = null;
+  let origins = $derived(splitOrigins(coffee.origin));
+
+  function hrefFor(filters: Partial<ArchiveFilters>) {
+    return archiveHref(filters);
+  }
+
+  function applyFilter(event: MouseEvent, filters: Partial<ArchiveFilters>) {
+    if (!onfilter || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onfilter(filters);
+  }
 
   onMount(() => {
     previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -85,19 +98,110 @@
     <button class="modal-close" aria-label="Close details" onclick={() => onclose?.()}>×</button>
     <div class="modal-head">
       <p class="eyebrow">
-        {coffee.roastery ?? 'ROASTERY NOT SPECIFIED'}{#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}
+        {#if coffee.roastery}<a
+            class="filter-link"
+            href={hrefFor({ roastery: coffee.roastery! })}
+            aria-label={`Filter by roastery: ${coffee.roastery}`}
+            onclick={(event) => applyFilter(event, { roastery: coffee.roastery! })}
+          >
+            {coffee.roastery}
+          </a>{:else}ROASTERY NOT SPECIFIED{/if}{#if coffee.decaf}<a
+            class="badge decaf filter-link"
+            href={hrefFor({ decaf: 'yes' })}
+            aria-label="Show decaf coffees only"
+            onclick={(event) => applyFilter(event, { decaf: 'yes' })}
+          >
+            Decaf
+          </a>{/if}
       </p>
       <h2 id="coffee-title">{coffee.name ?? 'Unnamed coffee'}</h2>
       <StarRating rating={coffee.rating} />
     </div>
     <div class="modal-meta">
-      <div><span>Origin</span><strong>{display(coffee.origin)}</strong></div>
-      <div><span>Producer</span><strong>{display(coffee.producer)}</strong></div>
-      <div><span>Region</span><strong>{display(coffee.region)}</strong></div>
-      <div><span>Variety</span><strong>{display(coffee.variety)}</strong></div>
-      <div><span>Process</span><strong>{titleCase(coffee.process)}</strong></div>
-      <div><span>Roast</span><strong>{titleCase(coffee.roast)}</strong></div>
-      <div><span>Recommended brew</span><strong>{titleCase(coffee.brewMethod)}</strong></div>
+      <div>
+        <span>Origin</span><strong>
+          {#each origins as origin, index (index)}<a
+              class="filter-link"
+              href={hrefFor({ origin })}
+              aria-label={`Filter by origin: ${origin}`}
+              onclick={(event) => applyFilter(event, { origin })}
+            >
+              {origin}
+            </a>{#if index < origins.length - 1}<span aria-hidden="true">, </span>{/if}{/each}{#if !origins.length}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Producer</span><strong>
+          {#if coffee.producer}<a
+              class="filter-link"
+              href={hrefFor({ search: coffee.producer! })}
+              aria-label={`Search for producer: ${coffee.producer}`}
+              onclick={(event) => applyFilter(event, { search: coffee.producer! })}
+            >
+              {coffee.producer}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Region</span><strong>
+          {#if coffee.region}<a
+              class="filter-link"
+              href={hrefFor({ search: coffee.region! })}
+              aria-label={`Search for region: ${coffee.region}`}
+              onclick={(event) => applyFilter(event, { search: coffee.region! })}
+            >
+              {coffee.region}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Variety</span><strong>
+          {#if coffee.variety}<a
+              class="filter-link"
+              href={hrefFor({ search: coffee.variety! })}
+              aria-label={`Search for variety: ${coffee.variety}`}
+              onclick={(event) => applyFilter(event, { search: coffee.variety! })}
+            >
+              {coffee.variety}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Process</span><strong>
+          {#if coffee.process}<a
+              class="filter-link"
+              href={hrefFor({ process: coffee.process! })}
+              aria-label={`Filter by process: ${coffee.process}`}
+              onclick={(event) => applyFilter(event, { process: coffee.process! })}
+            >
+              {titleCase(coffee.process)}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Roast</span><strong>
+          {#if coffee.roast}<a
+              class="filter-link"
+              href={hrefFor({ roast: coffee.roast! })}
+              aria-label={`Filter by roast: ${coffee.roast}`}
+              onclick={(event) => applyFilter(event, { roast: coffee.roast! })}
+            >
+              {titleCase(coffee.roast)}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
+      <div>
+        <span>Recommended brew</span><strong>
+          {#if coffee.brewMethod}<a
+              class="filter-link"
+              href={hrefFor({ brewMethod: coffee.brewMethod! })}
+              aria-label={`Filter by brew method: ${coffee.brewMethod}`}
+              onclick={(event) => applyFilter(event, { brewMethod: coffee.brewMethod! })}
+            >
+              {titleCase(coffee.brewMethod)}
+            </a>{:else}—{/if}
+        </strong>
+      </div>
       <div><span>Bag size</span><strong>{coffee.weightG ? `${coffee.weightG} g` : '—'}</strong></div>
       <div><span>Tasted on</span><strong>{dateLabel(coffee.firstTasted)}</strong></div>
     </div>
@@ -111,7 +215,14 @@
       <section class="modal-section">
         <h3 class="eyebrow">PACKAGE NOTES</h3>
         <div class="note-chips">
-          {#each coffee.packageNotes as note, index (index)}<span>{note}</span>{/each}
+          {#each coffee.packageNotes as note, index (index)}<a
+              class="filter-link"
+              href={hrefFor({ search: note })}
+              aria-label={`Search for note: ${note}`}
+              onclick={(event) => applyFilter(event, { search: note })}
+            >
+              {note}
+            </a>{/each}
         </div>
       </section>
     {/if}
@@ -196,6 +307,38 @@
     align-items: center;
     gap: 0.7rem;
   }
+  .filter-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.15s,
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .filter-link:hover {
+    color: var(--accent-hot);
+    border-bottom-color: currentColor;
+  }
+  .filter-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    color: var(--accent-hot);
+  }
+  .eyebrow .badge {
+    display: inline-block;
+    padding: 0.17rem 0.4rem;
+    color: var(--accent-hot);
+    border: 1px solid var(--accent-deep);
+    border-radius: 2px;
+    font-size: 0.67rem;
+    letter-spacing: normal;
+    text-transform: capitalize;
+  }
+  .eyebrow .badge:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface-raised) 80%, var(--accent));
+  }
   .modal-head h2 {
     margin: 0.4rem 0 0.7rem;
     font:
@@ -233,11 +376,15 @@
     flex-wrap: wrap;
     gap: 0.45rem;
   }
-  .note-chips span {
+  .note-chips a {
     padding: 0.35rem 0.55rem;
     border: 1px solid var(--line);
     color: var(--accent-hot);
     font-size: 0.8rem;
+  }
+  .note-chips a:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface-raised) 80%, var(--accent));
   }
   .my-notes {
     color: var(--text-dim);

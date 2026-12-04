@@ -1,24 +1,110 @@
 <script lang="ts">
   import type { Coffee } from '../lib/types';
   import { dateLabel, splitOrigins } from '../lib/coffees';
+  import { archiveHref, type ArchiveFilters } from '../lib/archive';
   import StarRating from './StarRating.svelte';
-  let { coffee }: { coffee: Coffee } = $props();
+
+  interface Props {
+    coffee: Coffee;
+    baseFilters?: Partial<ArchiveFilters>;
+    onfilter?: (filters: Partial<ArchiveFilters>) => void;
+  }
+
+  let { coffee, baseFilters, onfilter }: Props = $props();
+  let origins = $derived(splitOrigins(coffee.origin));
+
+  function hrefFor(filters: Partial<ArchiveFilters>) {
+    return archiveHref({ ...baseFilters, ...filters });
+  }
+
+  function applyFilter(event: MouseEvent, filters: Partial<ArchiveFilters>) {
+    if (!onfilter || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onfilter(filters);
+  }
 </script>
 
 <article class="coffee-card">
   <div class="card-top">
-    <span class="roastery">{coffee.roastery ?? 'Unknown roaster'}</span>
-    {#if coffee.decaf}<span class="badge decaf">Decaf</span>{/if}
+    {#if coffee.roastery}
+      <a
+        class="roastery filter-link"
+        href={hrefFor({ roastery: coffee.roastery! })}
+        aria-label={`Filter by roastery: ${coffee.roastery}`}
+        onclick={(event) => applyFilter(event, { roastery: coffee.roastery! })}
+      >
+        {coffee.roastery}
+      </a>
+    {:else}
+      <span class="roastery">Unknown roaster</span>
+    {/if}
+    {#if coffee.decaf}<a
+        class="badge decaf filter-link"
+        href={hrefFor({ decaf: 'yes' })}
+        aria-label="Show decaf coffees only"
+        onclick={(event) => applyFilter(event, { decaf: 'yes' })}
+      >
+        Decaf
+      </a>{/if}
   </div>
   <h3><a class="card-link" href={`#coffee/${coffee.slug}`}>{coffee.name ?? 'Unnamed coffee'}</a></h3>
   <p class="origin">
-    {splitOrigins(coffee.origin).join(' · ') || 'Origin not specified'}{coffee.region ? ` / ${coffee.region}` : ''}
+    {#each origins as origin, index (index)}<a
+        class="filter-link"
+        href={hrefFor({ origin })}
+        aria-label={`Filter by origin: ${origin}`}
+        onclick={(event) => applyFilter(event, { origin })}
+      >
+        {origin}
+      </a>{#if index < origins.length - 1}<span aria-hidden="true"> · </span>{/if}{/each}{#if origins.length && coffee.region}<span
+        aria-hidden="true"
+      >
+        /
+      </span>{/if}{#if coffee.region}<a
+        class="filter-link"
+        href={hrefFor({ search: coffee.region! })}
+        aria-label={`Search for region: ${coffee.region}`}
+        onclick={(event) => applyFilter(event, { search: coffee.region! })}
+      >
+        {coffee.region}
+      </a>{/if}{#if !origins.length && !coffee.region}Origin not specified{/if}
   </p>
-  {#if coffee.producer}<p class="producer"><span>Producer</span> {coffee.producer}</p>{/if}
+  {#if coffee.producer}<p class="producer">
+      <span>Producer</span>
+      <a
+        class="filter-link"
+        href={hrefFor({ search: coffee.producer! })}
+        aria-label={`Search for producer: ${coffee.producer}`}
+        onclick={(event) => applyFilter(event, { search: coffee.producer! })}
+      >
+        {coffee.producer}
+      </a>
+    </p>{/if}
   <div class="badges">
-    {#if coffee.brewMethod}<span class="badge">{coffee.brewMethod}</span>{/if}
-    {#if coffee.roast}<span class="badge">{coffee.roast}</span>{/if}
-    {#if coffee.process}<span class="badge">{coffee.process}</span>{/if}
+    {#if coffee.brewMethod}<a
+        class="badge filter-link"
+        href={hrefFor({ brewMethod: coffee.brewMethod! })}
+        aria-label={`Filter by brew method: ${coffee.brewMethod}`}
+        onclick={(event) => applyFilter(event, { brewMethod: coffee.brewMethod! })}
+      >
+        {coffee.brewMethod}
+      </a>{/if}
+    {#if coffee.roast}<a
+        class="badge filter-link"
+        href={hrefFor({ roast: coffee.roast! })}
+        aria-label={`Filter by roast: ${coffee.roast}`}
+        onclick={(event) => applyFilter(event, { roast: coffee.roast! })}
+      >
+        {coffee.roast}
+      </a>{/if}
+    {#if coffee.process}<a
+        class="badge filter-link"
+        href={hrefFor({ process: coffee.process! })}
+        aria-label={`Filter by process: ${coffee.process}`}
+        onclick={(event) => applyFilter(event, { process: coffee.process! })}
+      >
+        {coffee.process}
+      </a>{/if}
   </div>
   <div class="card-bottom">
     <StarRating rating={coffee.rating} compact />
@@ -26,7 +112,14 @@
   </div>
   {#if coffee.packageNotes.length}
     <div class="notes">
-      {#each coffee.packageNotes.slice(0, 4) as note, index (index)}<span>{note}</span>{/each}
+      {#each coffee.packageNotes.slice(0, 4) as note, index (index)}{#if index > 0}<span aria-hidden="true">·</span>{/if}<a
+          class="filter-link"
+          href={hrefFor({ search: note })}
+          aria-label={`Search for note: ${note}`}
+          onclick={(event) => applyFilter(event, { search: note })}
+        >
+          {note}
+        </a>{/each}
     </div>
   {/if}
 </article>
@@ -66,6 +159,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    text-decoration: none;
   }
   h3 {
     margin: 0.45rem 0 0.15rem;
@@ -86,6 +180,26 @@
   .card-link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+  .filter-link {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.15s,
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .filter-link:hover {
+    color: var(--accent-hot);
+    border-bottom-color: currentColor;
+  }
+  .filter-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    color: var(--accent-hot);
   }
   .origin {
     margin: 0;
@@ -118,6 +232,10 @@
     font-size: 0.67rem;
     text-transform: capitalize;
   }
+  .badge.filter-link:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface-raised) 80%, var(--accent));
+  }
   .badge.decaf {
     color: var(--accent-hot);
     border-color: var(--accent-deep);
@@ -137,13 +255,12 @@
     flex-wrap: wrap;
     margin-top: 0.7rem;
   }
+  .notes a,
   .notes span {
     color: var(--text-dim);
     font-size: 0.72rem;
   }
-  .notes span + span::before {
-    content: '·';
-    margin-right: 0.35rem;
+  .notes span {
     color: var(--accent);
   }
 </style>

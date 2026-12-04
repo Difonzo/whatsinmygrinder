@@ -24,7 +24,7 @@ async function focusIsAt(dialog: Locator, position: 'first' | 'last') {
 async function openFirstRecentCoffee(page: Page) {
   await page.goto('/');
   const card = page.getByRole('article').first();
-  const link = card.getByRole('link');
+  const link = card.locator('.card-link');
   const name = (await link.innerText()).trim();
   await link.scrollIntoViewIfNeeded();
   await link.click();
@@ -58,7 +58,7 @@ test.describe('coffee modal', () => {
   test('closes with Escape, restores focus and the scroll position', async ({ page }) => {
     await page.goto('/');
     const card = page.getByRole('article').first();
-    const link = card.getByRole('link');
+    const link = card.locator('.card-link');
     await page.evaluate(() => window.scrollTo(0, 300));
     await link.scrollIntoViewIfNeeded();
     const scrollBefore = await page.evaluate(() => window.scrollY);
@@ -85,7 +85,7 @@ test.describe('coffee modal', () => {
     await page.getByRole('button', { name: 'Close details' }).click();
     await expect(dialog).toBeHidden();
 
-    await page.getByRole('article').first().getByRole('link').click();
+    await page.getByRole('article').first().locator('.card-link').click();
     const reopened = page.getByRole('dialog');
     await expect(reopened).toBeVisible();
     const url = page.url();
@@ -105,9 +105,9 @@ test.describe('coffee modal', () => {
       .first();
     await expect(card).toBeVisible();
     const producer = await card.locator('.producer').evaluate((element) => (element.textContent ?? '').replace(/^Producer\s+/, '').trim());
-    const name = (await card.getByRole('link').innerText()).trim();
+    const name = (await card.locator('.card-link').innerText()).trim();
 
-    await card.getByRole('link').click();
+    await card.locator('.card-link').click();
 
     const dialog = page.getByRole('dialog', { name });
     await expect(dialog).toBeVisible();

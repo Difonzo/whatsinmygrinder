@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { coffeeKeys } from '../src/lib/types';
 import { isValidSlug } from '../src/lib/slug';
@@ -47,10 +47,27 @@ export function localEditorPlugin(root: string): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url ?? '';
         if (!url.startsWith('/__local/')) return next();
-        if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed.' });
 
         try {
+          if (url.startsWith('/__local/site') && req.method === 'GET') {
+            const data = JSON.parse(await readFile(path.resolve(root, 'data', 'site.json'), 'utf8'));
+            return send(res, 200, { ok: true, path: 'data/site.json', data });
+          }
+
+          if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed.' });
+
           const payload = await readBody(req);
+          if (url.startsWith('/__local/site')) {
+            const { data } = payload ?? {};
+            if (!data || typeof data !== 'object' || Array.isArray(data)) {
+              return send(res, 400, { error: 'Site configuration must be a JSON object.' });
+            }
+            const file = path.resolve(root, 'data', 'site.json');
+            await mkdir(path.dirname(file), { recursive: true });
+            await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+            return send(res, 200, { ok: true, path: 'data/site.json' });
+          }
+
           if (url.startsWith('/__local/coffees')) {
             const { slug, data } = payload ?? {};
             if (typeof slug !== 'string' || !isValidSlug(slug) || !data || typeof data !== 'object' || Array.isArray(data)) {

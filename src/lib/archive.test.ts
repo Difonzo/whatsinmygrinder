@@ -42,10 +42,17 @@ describe('readFilters', () => {
   });
 
   it('drops unknown enum values', () => {
-    const filters = readFilters(new URLSearchParams('sort=nope&roast=extra&rating=maybe'));
+    const filters = readFilters(new URLSearchParams('sort=nope&roast=extra&rating=maybe&month=whenever'));
     expect(filters.sort).toBe('date');
     expect(filters.roast).toBe('');
     expect(filters.rating).toBe('');
+    expect(filters.month).toBe('');
+  });
+
+  it('keeps exact ratings and valid months', () => {
+    const filters = readFilters(new URLSearchParams('rating=4.5&month=2026-03'));
+    expect(filters.rating).toBe('4.5');
+    expect(filters.month).toBe('2026-03');
   });
 });
 
@@ -57,6 +64,7 @@ describe('archiveHref', () => {
 
   it('serialises active filters', () => {
     expect(archiveHref({ origin: 'Colombia', sort: 'name' })).toBe('?view=archive&origin=Colombia&sort=name');
+    expect(archiveHref({ rating: '4.5', month: '2026-03' })).toBe('?view=archive&rating=4.5&month=2026-03');
   });
 });
 
@@ -86,8 +94,14 @@ describe('filterCoffees', () => {
 
   it('filters by rating and searches across notes and producers', () => {
     expect(filterCoffees(items, { ...emptyFilters, rating: 'unrated' }).map((item) => item.slug)).toEqual(['ethiopia']);
+    expect(filterCoffees(items, { ...emptyFilters, rating: '5' }).map((item) => item.slug)).toEqual(['colombia']);
     expect(filterCoffees(items, { ...emptyFilters, search: 'chocolate' }).map((item) => item.slug)).toEqual(['colombia']);
     expect(filterCoffees(items, { ...emptyFilters, search: '  MANCHAY ' }).map((item) => item.slug)).toEqual(['colombia']);
+  });
+
+  it('filters by the month of the first tasting', () => {
+    expect(filterCoffees(items, { ...emptyFilters, month: '2026-01' }).map((item) => item.slug)).toEqual(['colombia']);
+    expect(filterCoffees(items, { ...emptyFilters, month: '2026-02' })).toEqual([]);
   });
 
   it('sorts by rating and by name', () => {

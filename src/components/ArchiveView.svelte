@@ -2,22 +2,38 @@
   import { get } from 'svelte/store';
   import { coffees, splitOrigins } from '../lib/coffees';
   import type { Coffee } from '../lib/types';
-  import { emptyFilters, filterCoffees, sameText, uniqueStrings, type ArchiveFilters } from '../lib/archive';
-  import { replaceFilters, route } from '../lib/router';
+  import { emptyFilters, filterCoffees, filterKeys, sameText, starValues, uniqueStrings, type ArchiveFilters } from '../lib/archive';
+  import { replaceFilters, route, setArchiveFilters } from '../lib/router';
   import CoffeeCard from './CoffeeCard.svelte';
 
   const originOptions = uniqueStrings(coffees.flatMap((coffee) => splitOrigins(coffee.origin)));
   const roasteryOptions = uniqueStrings(coffees.map((coffee) => coffee.roastery));
   const processOptions = uniqueStrings(coffees.map((coffee) => coffee.process));
-  const initial = get(route).filters;
+  const monthOptions = uniqueStrings(coffees.map((coffee) => coffee.firstTasted?.slice(0, 7) ?? null));
+  const starOptions = [...starValues].reverse();
   const canonical = (value: string, options: string[]) => options.find((option) => sameText(option, value)) ?? value;
+  const signature = (value: ArchiveFilters) => filterKeys.map((key) => value[key]).join('\u0000');
 
-  let filters = $state<ArchiveFilters>({
-    ...initial,
-    origin: canonical(initial.origin, originOptions),
-    roastery: canonical(initial.roastery, roasteryOptions),
-    process: canonical(initial.process, processOptions)
-  });
+  function monthLabel(value: string) {
+    const [year, month] = value.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(year, month - 1, 1))
+    );
+  }
+
+  function canonicalFilters(value: ArchiveFilters): ArchiveFilters {
+    return {
+      ...value,
+      origin: canonical(value.origin, originOptions),
+      roastery: canonical(value.roastery, roasteryOptions),
+      process: canonical(value.process, processOptions),
+      month: monthOptions.includes(value.month) ? value.month : ''
+    };
+  }
+
+  const initialFilters = canonicalFilters(get(route).filters);
+  let filters = $state<ArchiveFilters>(initialFilters);
+  let synced = signature(initialFilters);
   let announcement = $state('');
   let announceTimer: ReturnType<typeof setTimeout> | undefined;
   let filtered = $derived(filterCoffees(coffees, filters));
@@ -30,14 +46,24 @@
       filters.roast ||
       filters.process ||
       filters.decaf ||
-      filters.rating
+      filters.rating ||
+      filters.month
     )
   );
   const originCounts = countBy((coffee) => splitOrigins(coffee.origin));
   const roasteryCounts = countBy((coffee) => (coffee.roastery ? [coffee.roastery] : []));
+  const monthCounts = countBy((coffee) => (coffee.firstTasted ? [coffee.firstTasted.slice(0, 7)] : []));
 
   $effect(() => {
     replaceFilters(filters);
+    synced = signature(filters);
+  });
+  $effect(() => {
+    const incoming = $route.filters;
+    if (signature(incoming) === synced) return;
+    const next = canonicalFilters(incoming);
+    filters = next;
+    synced = signature(next);
   });
   $effect(() => {
     scheduleAnnouncement(filtered.length);
@@ -124,7 +150,19 @@
     </label>
     <label>
       <span>Rating</span><select bind:value={filters.rating}>
-        <option value="">All</option><option value="rated">Rated only</option><option value="unrated">Unrated</option>
+        <option value="">All</option><option value="rated">Rated only</option><option value="unrated">
+          Unrated
+        </option>{#each starOptions as value (value)}<option {value}>
+            {value}
+            {value === '1' ? 'star' : 'stars'}
+          </option>{/each}
+      </select>
+    </label>
+    <label>
+      <span>Tasted</span><select bind:value={filters.month}>
+        <option value="">All</option>{#each monthOptions as item (item)}<option value={item}>
+            {monthLabel(item)} ({countFor(monthCounts, item)})
+          </option>{/each}
       </select>
     </label>
     <label>
@@ -143,7 +181,7 @@
   {#if filtered.length}
     <h2 class="visually-hidden">Coffee results</h2>
     <div class="coffee-grid">
-      {#each filtered as coffee (coffee.slug)}<CoffeeCard {coffee} />{/each}
+      {#each filtered as coffee (coffee.slug)}<CoffeeCard {coffee} baseFilters={filters} onfilter={setArchiveFilters} />{/each}
     </div>
   {:else}<div class="empty-state">
       <p>No coffees match the filters.</p>

@@ -6,7 +6,8 @@
   import CoffeeModal from './components/CoffeeModal.svelte';
   import EditorView from './components/EditorView.svelte';
   import { coffees } from './lib/coffees';
-  import { closeCoffee, navigate, readRoute, route, syncRouteFromLocation, type View } from './lib/router';
+  import { closeCoffee, navigate, readRoute, route, setArchiveFilters, syncRouteFromLocation, type View } from './lib/router';
+  import type { ArchiveFilters } from './lib/archive';
   import { confirmDiscardChanges } from './lib/editor-state';
   import type { Coffee } from './lib/types';
 
@@ -25,6 +26,11 @@
   function editCoffee(coffee: Coffee) {
     editorSlug = coffee.slug;
     navigate('editor');
+  }
+
+  function filterFromModal(filters: Partial<ArchiveFilters>) {
+    closeCoffee();
+    setArchiveFilters(filters);
   }
 
   function handlePopState() {
@@ -57,8 +63,17 @@
       </main>
     {/snippet}
   </svelte:boundary>
-  <footer class="site-footer"><span>WHATSINMYGRINDER</span><span>{coffees.length} coffees · made with curiosity</span></footer>
+  <footer class="site-footer">
+    <span>WHATSINMYGRINDER</span>
+    <div class="footer-meta">
+      <span class="footer-note">{coffees.length} coffees · made with curiosity</span>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/Difonzo/whatsinmygrinder" target="_blank" rel="noopener noreferrer">source</a>
+        <a href="https://github.com/Difonzo" target="_blank" rel="noopener noreferrer">@Difonzo</a>
+      </nav>
+    </div>
+  </footer>
 </div>
 {#if selectedCoffee}
-  <CoffeeModal coffee={selectedCoffee} {dev} onclose={closeCoffee} onedit={editCoffee} />
+  <CoffeeModal coffee={selectedCoffee} {dev} onclose={closeCoffee} onedit={editCoffee} onfilter={filterFromModal} />
 {/if}

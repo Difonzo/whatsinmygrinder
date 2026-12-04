@@ -1,10 +1,12 @@
 import type { Coffee } from './types';
 import { splitOrigins } from './format';
 
-export const filterKeys = ['search', 'origin', 'roastery', 'brewMethod', 'roast', 'process', 'decaf', 'rating', 'sort'] as const;
+export const filterKeys = ['search', 'origin', 'roastery', 'brewMethod', 'roast', 'process', 'decaf', 'rating', 'month', 'sort'] as const;
 
 export type FilterKey = (typeof filterKeys)[number];
 export type ArchiveFilters = Record<FilterKey, string>;
+
+export const starValues = Array.from({ length: 10 }, (_, index) => String((index + 1) / 2));
 
 export const emptyFilters: ArchiveFilters = {
   search: '',
@@ -15,6 +17,7 @@ export const emptyFilters: ArchiveFilters = {
   process: '',
   decaf: '',
   rating: '',
+  month: '',
   sort: 'date'
 };
 
@@ -22,7 +25,7 @@ const allowedValues: Partial<Record<FilterKey, readonly string[]>> = {
   brewMethod: ['', 'filter', 'espresso', 'omni', 'filter,omni', 'espresso,omni'],
   roast: ['', 'light', 'medium', 'dark'],
   decaf: ['', 'yes', 'no'],
-  rating: ['', 'rated', 'unrated'],
+  rating: ['', 'rated', 'unrated', ...starValues],
   sort: ['date', 'rating', 'name', 'roastery']
 };
 
@@ -34,6 +37,7 @@ export function readFilters(params: URLSearchParams): ArchiveFilters {
       filters[key] = key === 'sort' ? emptyFilters.sort : '';
     }
   }
+  if (filters.month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(filters.month)) filters.month = '';
   return filters;
 }
 
@@ -65,6 +69,7 @@ export function uniqueStrings(values: (string | null)[]): string[] {
 export function filterCoffees(items: Coffee[], filters: ArchiveFilters): Coffee[] {
   const search = filters.search.trim().toLocaleLowerCase('en');
   const methods = filters.brewMethod.split(',').filter(Boolean);
+  const exactRating = filters.rating && !['rated', 'unrated'].includes(filters.rating) ? Number(filters.rating) : null;
   const byName = (a: Coffee, b: Coffee) => (a.name ?? '').localeCompare(b.name ?? '');
 
   return items
@@ -93,7 +98,13 @@ export function filterCoffees(items: Coffee[], filters: ArchiveFilters): Coffee[
         (!filters.roast || coffee.roast === filters.roast) &&
         (!filters.process || sameText(coffee.process, filters.process)) &&
         (!filters.decaf || coffee.decaf === (filters.decaf === 'yes')) &&
-        (!filters.rating || (filters.rating === 'rated' ? coffee.rating !== null : coffee.rating === null))
+        (!filters.rating ||
+          (filters.rating === 'rated'
+            ? coffee.rating !== null
+            : filters.rating === 'unrated'
+              ? coffee.rating === null
+              : coffee.rating === exactRating)) &&
+        (!filters.month || (coffee.firstTasted?.slice(0, 7) ?? '') === filters.month)
       );
     })
     .sort((a, b) => {

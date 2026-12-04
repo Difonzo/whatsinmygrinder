@@ -212,6 +212,37 @@ test.describe('editor (development only)', () => {
     await expect(page.getByRole('status')).toHaveText('Slug may contain only lowercase letters, numbers, and hyphens.');
   });
 
+  test('edits and validates the site settings JSON', async ({ page }) => {
+    const saves: unknown[] = [];
+    await page.route('**/__local/site', async (route) => {
+      saves.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, path: 'data/site.json' })
+      });
+    });
+
+    await page.goto('/?view=editor');
+    const siteJson = page.getByRole('textbox', { name: 'Site configuration JSON' });
+    await expect(siteJson).toHaveValue(/"defaultPalette"/);
+
+    const config = JSON.parse(await siteJson.inputValue());
+    config.theme.defaultMode = 'light';
+    config.home.stats.decaf = false;
+    await siteJson.fill(JSON.stringify(config, null, 2));
+    await page.getByRole('button', { name: 'Save data/site.json' }).click();
+
+    await expect(page.getByRole('status', { name: 'Site settings status' })).toHaveText('Saved data/site.json');
+    expect(saves).toEqual([{ data: config }]);
+
+    await siteJson.fill('{ this is not json');
+    await expect(page.getByRole('alert')).toBeVisible();
+    await page.getByRole('button', { name: 'Save data/site.json' }).click();
+    await expect(page.getByRole('status', { name: 'Site settings status' })).not.toHaveText('Saved data/site.json');
+    expect(saves).toHaveLength(1);
+  });
+
   test('imports product data from the mocked endpoint and shows import errors', async ({ page, consoleErrors }) => {
     const imports: { url: string }[] = [];
     let fail = false;

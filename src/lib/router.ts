@@ -39,6 +39,17 @@ export function navigate(view: View, filters: Partial<ArchiveFilters> = {}) {
   route.set({ view, coffee: null, filters: nextFilters });
 }
 
+/** Applies a filter from outside the archive (a card badge or the coffee details) and opens the archive. */
+export function setArchiveFilters(filters: Partial<ArchiveFilters>) {
+  const current = get(route);
+  if (current.view !== 'archive') {
+    navigate('archive', filters);
+    return;
+  }
+  if (current.coffee) closeCoffee();
+  replaceFilters({ ...current.filters, ...filters });
+}
+
 export function replaceFilters(filters: Partial<ArchiveFilters>) {
   const next = { ...emptyFilters, ...filters };
   const target = `${location.pathname}${archiveHref(next)}`;

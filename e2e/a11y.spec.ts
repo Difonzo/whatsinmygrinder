@@ -16,7 +16,7 @@ test.describe('accessibility', () => {
 
   test('coffee modal has no serious or critical axe violations', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('article').first().getByRole('link').click();
+    await page.getByRole('article').first().locator('.card-link').click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expectNoSeriousViolations(page, 'coffee modal');
   });

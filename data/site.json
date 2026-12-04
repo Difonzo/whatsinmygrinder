@@ -1,0 +1,30 @@
+{
+  "theme": {
+    "defaultPalette": "difonzo",
+    "defaultMode": "dark"
+  },
+  "home": {
+    "now": null,
+    "stats": {
+      "coffees": true,
+      "roasteries": true,
+      "origins": true,
+      "averageRating": true,
+      "filter": true,
+      "espresso": true,
+      "decaf": true,
+      "lightRoasts": true,
+      "topRoastery": true,
+      "topOrigin": true,
+      "topProcess": true,
+      "topNote": true
+    },
+    "ranking": {
+      "limit": 10,
+      "slugs": []
+    },
+    "recent": {
+      "limit": 6
+    }
+  }
+}

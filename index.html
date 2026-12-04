@@ -8,17 +8,17 @@
     <title>whatsinmygrinder — coffee journal</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
-      // Keep the first paint in sync with the saved theme (defaults mirror src/lib/theme.ts).
+      // Keep the first paint in sync with the saved theme. The defaults come from data/site.json.
       (() => {
         try {
           const palettes = ['difonzo', 'paolo', 'lorenzo'];
           const palette = localStorage.getItem('wimg-palette');
           const mode = localStorage.getItem('wimg-theme');
-          document.documentElement.dataset.palette = palettes.includes(palette) ? palette : 'difonzo';
-          document.documentElement.dataset.theme = mode === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.palette = palettes.includes(palette) ? palette : __DEFAULT_PALETTE__;
+          document.documentElement.dataset.theme = mode === 'dark' || mode === 'light' ? mode : __DEFAULT_MODE__;
         } catch {
-          document.documentElement.dataset.palette = 'difonzo';
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.palette = __DEFAULT_PALETTE__;
+          document.documentElement.dataset.theme = __DEFAULT_MODE__;
         }
       })();
     </script>

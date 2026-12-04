@@ -6,7 +6,8 @@
   import { mergeImportedCoffee } from '../lib/merge';
   import { isValidSlug, makeSlug } from '../lib/slug';
   import { requestJson } from '../lib/api';
-  import { confirmDiscardChanges, unsavedChanges } from '../lib/editor-state';
+  import { unsavedChanges } from '../lib/editor-state';
+  import rawSiteConfig from '../../data/site.json';
   import StarRating from './StarRating.svelte';
   import SuggestionInput from './SuggestionInput.svelte';
 
@@ -25,7 +26,16 @@
   let message = $state('');
   let baseline = $state('');
   let slugTouched = $state(false);
-  let dirty = $derived(serializeCoffee(draft) !== baseline || slugTouched);
+  const initialSiteText = JSON.stringify(rawSiteConfig, null, 2);
+  let siteText = $state(initialSiteText);
+  let siteBaseline = $state(initialSiteText);
+  let siteError = $state('');
+  let siteMessage = $state('');
+  let siteBusy = $state(false);
+  let siteNowSlug = $derived(readSiteNow(siteText));
+  let coffeeDirty = $derived(serializeCoffee(draft) !== baseline || slugTouched);
+  let siteDirty = $derived(siteText !== siteBaseline);
+  let dirty = $derived(coffeeDirty || siteDirty);
   const sorted = [...coffees].sort(
     (a, b) => (b.firstTasted ?? '').localeCompare(a.firstTasted ?? '') || (a.name ?? '').localeCompare(b.name ?? '')
   );
@@ -94,14 +104,17 @@
     jsonError = '';
     message = '';
   }
+  function confirmDiscardCoffee(): boolean {
+    return !coffeeDirty || confirm('You have unsaved coffee changes. Discard them?');
+  }
   function startNewCoffee() {
-    if (confirmDiscardChanges()) newCoffee();
+    if (confirmDiscardCoffee()) newCoffee();
   }
   function chooseCoffee(event: Event) {
     const select = event.currentTarget as HTMLSelectElement;
     const value = select.value;
     if (value === selectedSlug) return;
-    if (!confirmDiscardChanges()) {
+    if (!confirmDiscardCoffee()) {
       select.value = selectedSlug;
       return;
     }
@@ -130,6 +143,66 @@
       jsonError = '';
     } catch (error) {
       jsonError = error instanceof Error ? error.message : 'Invalid JSON.';
+    }
+  }
+  function parseSiteConfig(text: string): unknown {
+    const parsed = JSON.parse(text);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('JSON must be an object.');
+    return parsed;
+  }
+  function readSiteNow(text: string): string {
+    try {
+      const parsed = JSON.parse(text) as { home?: { now?: unknown } } | null;
+      return typeof parsed?.home?.now === 'string' ? parsed.home.now : '';
+    } catch {
+      return '';
+    }
+  }
+  function updateSiteJson() {
+    try {
+      parseSiteConfig(siteText);
+      siteError = '';
+    } catch (error) {
+      siteError = error instanceof Error ? error.message : 'Invalid JSON.';
+    }
+  }
+  function updateSiteNow(event: Event) {
+    const value = (event.currentTarget as HTMLSelectElement).value;
+    try {
+      const parsed = parseSiteConfig(siteText) as Record<string, unknown>;
+      const currentHome = parsed.home;
+      const home: Record<string, unknown> =
+        currentHome && typeof currentHome === 'object' && !Array.isArray(currentHome) ? (currentHome as Record<string, unknown>) : {};
+      home.now = value || null;
+      parsed.home = home;
+      siteText = JSON.stringify(parsed, null, 2);
+      siteError = '';
+    } catch {
+      // Keep the invalid text untouched so the user can fix it in the panel.
+    }
+  }
+  async function saveSite() {
+    siteMessage = '';
+    let parsed: unknown;
+    try {
+      parsed = parseSiteConfig(siteText);
+    } catch (error) {
+      siteMessage = error instanceof Error ? error.message : 'Invalid JSON.';
+      return;
+    }
+    siteBusy = true;
+    try {
+      const result = await requestJson<{ ok: boolean; path: string }>('/__local/site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: parsed })
+      });
+      siteMessage = `Saved ${result.path}`;
+      siteBaseline = siteText;
+    } catch (error) {
+      siteMessage = error instanceof Error ? error.message : 'Save failed.';
+    } finally {
+      siteBusy = false;
     }
   }
   function addBrew() {
@@ -482,4 +555,49 @@
         </p>{/if}
     </section>
   </div>
+
+  <section class="json-panel site-settings">
+    <div class="editor-panel-heading">
+      <h2>Site settings</h2>
+      <span>DATA/SITE.JSON</span>
+    </div>
+    <p class="help-text">
+      Set the default theme, the coffee shown in the home hero, the stats shown on the home page, and the manual ranking. Stats are shown
+      when set to <code>true</code>; their key order is the display order.
+    </p>
+    <label class="field site-now-field">
+      <span>Now in the grinder</span>
+      <select value={siteNowSlug} onchange={updateSiteNow}>
+        <option value="">Automatic — latest tasting</option>
+        {#each sorted as coffee (coffee.slug)}<option value={coffee.slug}>
+            {coffee.name ?? coffee.slug} — {coffee.roastery ?? '—'}
+          </option>{/each}
+      </select>
+    </label>
+    <p class="help-text site-now-help">The hero card uses this coffee. Automatic picks the coffee with the most recent tasting date.</p>
+    <textarea
+      class:error={Boolean(siteError)}
+      class="json-textarea"
+      spellcheck="false"
+      bind:value={siteText}
+      oninput={updateSiteJson}
+      aria-label="Site configuration JSON"
+      aria-invalid={Boolean(siteError)}
+      aria-describedby={siteError ? 'site-json-error' : 'site-json-help'}></textarea>
+    {#if siteError}<p class="json-error" id="site-json-error" role="alert">{siteError}</p>{:else}<p class="help-text" id="site-json-help">
+        The file is written to <code>data/site.json</code>; reload the page to see the changes.
+      </p>{/if}
+    <div class="save-row">
+      <button class="button-primary" disabled={siteBusy} onclick={saveSite}>Save <code>data/site.json</code></button>
+      {#if siteMessage}<p
+          class:success={siteMessage.startsWith('Saved')}
+          class="editor-message"
+          role="status"
+          aria-label="Site settings status"
+          aria-live="polite"
+        >
+          {siteMessage}
+        </p>{/if}
+    </div>
+  </section>
 </main>
