@@ -1,0 +1,24 @@
+{
+  "name": "El Caotal",
+  "description": "Washed Castillo from Victor Montilla, a fourth-generation coffee farmer from Boconó, Trujillo, Venezuela. Montilla is ambitiously paving the way for younger generations to return to coffee farming. Expect a jammy and complex cup with tropical notes.",
+  "roastery": "Prolog Coffee",
+  "producer": "Victor Montilla",
+  "origin": "Venezuela",
+  "region": "Boconó, Trujillo",
+  "variety": "Castillo",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Tropical fruit",
+    "Jammy"
+  ],
+  "myNotes": null,
+  "rating": 3,
+  "decaf": false,
+  "firstTasted": "2026-11-29",
+  "price": null,
+  "weightG": 125,
+  "link": "https://www.instagram.com/p/DgUPjUyDFpc/",
+  "brews": []
+}

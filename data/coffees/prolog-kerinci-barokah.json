@@ -1,0 +1,25 @@
+{
+  "name": "Kerinci Barokah",
+  "description": "Fully washed coffee from the Koerintji Barokah Bersama cooperative, in the Kerinci region of Sumatra, grown at 1,400–1,700 masl. The mountainous area benefits from fertile volcanic soils along with compost made from coffee waste. Clean and juicy, with notes of citrus and papaya.",
+  "roastery": "Prolog Coffee",
+  "producer": "Koerintji Barokah Bersama cooperative",
+  "origin": "Indonesia",
+  "region": "Gunung Tujuh, Kerinci, Sumatra",
+  "variety": "Andung Sari, Sigarar Utang",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Papaya",
+    "Orange",
+    "Lemon zest"
+  ],
+  "myNotes": null,
+  "rating": 2,
+  "decaf": false,
+  "firstTasted": "2026-12-06",
+  "price": null,
+  "weightG": 125,
+  "link": "https://www.instagram.com/p/DgmZTR3DJ12/",
+  "brews": []
+}
