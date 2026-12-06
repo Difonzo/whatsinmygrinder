@@ -25,41 +25,25 @@
 > [!IMPORTANT]
 > Independent personal project. Not affiliated with, associated with, or endorsed by the brands mentioned.
 
-> [!NOTE]
-> The screenshots below are illustrations with **mock data**. They do not show the personal archive.
-
 ## Screenshots
 
-### Ranking
+![Ranking with the current coffee, stats, rating distribution and tasting timeline](docs/screenshots/classifica.png)
 
-![Illustrative ranking preview with mock data](docs/screenshots/classifica.svg)
-
-### Archive
-
-![Illustrative archive and filter preview with mock data](docs/screenshots/archivio.svg)
-
-## Quick start
-
-Requirements: **Node.js 20 or newer**.
-
-```bash
-npm ci
-npm run dev
-```
-
-Open the address shown by Vite, usually [localhost:5173](http://localhost:5173).
+![Archive with filters and coffee cards](docs/screenshots/archivio.png)
 
 ## Product import
 
-The local editor can read a product page from an HTTPS URL. The import is generic and uses, when available, JSON-LD structured data, Shopify pages, metadata, and specification tables. Results are best on shops that expose origin, process, variety, and tasting notes in a readable format; some sites still need manual corrections.
-
-The importer only accepts public pages and does not follow internal or private URLs. It remains a local tool and is not included in the public build.
-
-Multi-roaster retailers to try include Eight Ounce Coffee, Coffee Circle, Coffeedesk, Bean Bros, Singular Coffee, The Coffeevine, and Trade Coffee. Not every shop exposes the same data, so imports may need manual corrections.
+The local editor can import a product page from a public HTTPS URL, using JSON-LD, Shopify data, metadata, and specification tables when available. Results are best on shops that expose origin, process, variety, and tasting notes; some pages still need manual corrections. The importer only accepts public pages and is not included in the public build.
 
 ## Site configuration
 
-The home page and the default theme are configured in `data/site.json`:
+The home page and the default theme are configured in `data/site.json`. **Difonzo** is the default palette; the alternatives are **Paolo** and **Lorenzo**:
+
+| Theme       | Character                     |
+| ----------- | ----------------------------- |
+| **Difonzo** | Warm espresso and amber       |
+| **Paolo**   | Electric green and dark green |
+| **Lorenzo** | Deep red and saffron          |
 
 ```json
 {
@@ -96,28 +80,12 @@ The home page and the default theme are configured in `data/site.json`:
 
 - `theme.defaultPalette` — `difonzo`, `paolo`, or `lorenzo`.
 - `theme.defaultMode` — `dark` or `light`.
-- `home.now` — slug of the coffee shown in the “Now in the grinder” hero. When `null` or not found, the coffee with the most recent tasting date is used.
-- `home.stats` — a map of stat IDs to `true`/`false`. The key order is the display order; only entries set to `true` are shown. An empty object hides the whole stats block.
-- `home.ranking.slugs` — optional manual ranking. When the list is not empty, those coffees are shown in that exact order (the slug is the JSON filename). Unknown slugs are skipped; an empty list keeps the automatic ranking by rating.
-- `home.ranking.limit` and `home.recent.limit` — how many rows/cards to show. Set `0` to hide that section.
+- `home.now` — slug of the “Now in the grinder” coffee; `null` uses the most recent tasting.
+- `home.stats` — visible stats, in display order: `coffees`, `roasteries`, `origins`, `averageRating`, `filter`, `espresso`, `decaf`, `lightRoasts`, `topRoastery`, `topOrigin`, `topProcess`, `topNote`.
+- `home.ranking.slugs` — optional manual ranking by slug; an empty list uses ratings.
+- `home.ranking.limit` and `home.recent.limit` — number of rows/cards; `0` hides the section.
 
-Available stat IDs:
-
-`coffees`, `roasteries`, `origins`, `averageRating`, `filter`, `espresso`, `decaf`, `lightRoasts`, `topRoastery`, `topOrigin`, `topProcess`, `topNote`.
-
-The configuration is read at build time. In development it can also be edited from the local Editor, in the **Site settings** section at the bottom of the page, where the “Now in the grinder” coffee has a dedicated select.
-
-## Themes
-
-Themes are selected from the menu in the top-right corner and the preference is remembered by the browser.
-
-| Theme       | Character                     | Status  |
-| ----------- | ----------------------------- | ------- |
-| **Difonzo** | Warm espresso and amber       | Default |
-| **Paolo**   | Electric green and dark green | Ready   |
-| **Lorenzo** | Deep red and saffron          | Ready   |
-
-The defaults come from `data/site.json` (`theme.defaultPalette` and `theme.defaultMode`), and the first paint uses the same values. Palettes are defined in `src/app.css` through the `data-palette` and `data-theme` attributes. If the browser has already saved a choice, it takes precedence over the repository default.
+Read at build time; in development it can be edited from the local Editor, under **Site settings**.
 
 ## Data
 
@@ -131,26 +99,18 @@ Records are stored in `data/coffees/*.json`. The filename is the coffee slug, an
 
 The local Editor writes directly to the data folder: review changes with Git before committing them.
 
-## Build
+## Development
+
+Requires **Node.js 20 or newer**. Install once with `npm ci`, then:
 
 ```bash
-npm run build
-```
-
-Static assets are generated in `dist/`. The repository includes a GitHub Actions workflow to publish `dist/` to GitHub Pages on every push to `main`. To enable it, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
-
-## Tests
-
-```bash
-npm test        # unit tests (Vitest)
+npm run dev      # local dev server at localhost:5173
+npm run build    # static build in dist/
+npm test         # unit tests (Vitest)
 npm run test:e2e # browser tests (Playwright)
 ```
 
-The browser suite starts Vite on port `4173`, mocks every `/__local/**` request, and never writes to `data/`. Install the browser once with `npx playwright install chromium`. `npm run test:e2e:ui` opens the interactive runner.
-
-## Stack
-
-Vite · Svelte 5 · TypeScript
+The browser suite starts Vite on port `4173` and never writes to `data/`; install its browser once with `npx playwright install chromium`. Pushes to `main` publish `dist/` to GitHub Pages via Actions.
 
 ## License
 
