@@ -1,0 +1,25 @@
+{
+  "name": "Kiminini",
+  "description": "A washed Batian from Sakami Farm in Trans-Nzoia, on the slopes of Mount Elgon, grown at 1,800 metres on volcanic soil shaded by macadamia trees. Cherries are washed with spring water pumped by solar energy, then dried slowly on raised beds for over two weeks. Notes of pineapple, milk chocolate and grapefruit.",
+  "roastery": "Le Piantagioni del Caffè",
+  "producer": "Sakami Farm",
+  "origin": "Kenya",
+  "region": "Trans-Nzoia, Mount Elgon",
+  "variety": "Batian",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "filter",
+  "packageNotes": [
+    "Pineapple",
+    "Milk chocolate",
+    "Grapefruit"
+  ],
+  "myNotes": null,
+  "rating": 2.5,
+  "decaf": false,
+  "firstTasted": "2026-12-13",
+  "price": 22,
+  "weightG": 250,
+  "link": "https://www.lepiantagionidelcaffe.com/prodotto/kiminini/",
+  "brews": []
+}
