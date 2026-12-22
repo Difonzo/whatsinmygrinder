@@ -1,0 +1,25 @@
+{
+  "name": "Kukurucho",
+  "description": "Kukurucho is a farm run by Rony Gomez at the highest point of a mountain in the region of Marcala, La Paz. The word Kukurucho directly translates to highest point. The farm was established as a research-focused project to improve coffee production and support other producers. This washed Geisha is elegant and sparkling with notes of yellow fruit and floral earl grey tea.",
+  "roastery": "Prolog Coffee",
+  "producer": "Rony Gomez",
+  "origin": "Honduras",
+  "region": "Marcala, La Paz",
+  "variety": "Geisha",
+  "process": "washed",
+  "roast": "light",
+  "brewMethod": "omni",
+  "packageNotes": [
+    "Yellow fruit",
+    "Earl grey tea",
+    "Floral"
+  ],
+  "myNotes": null,
+  "rating": 4,
+  "decaf": false,
+  "firstTasted": "2026-12-20",
+  "price": null,
+  "weightG": 125,
+  "link": null,
+  "brews": []
+}
